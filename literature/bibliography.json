@@ -1,8 +1,8 @@
 {
-  "PAPERKEY": {
+  "VW21": {
     "uri": "",
     "citation": {
-      "id": "PAPERKEY",
+      "id": "VW21",
       "type": "article",
       "title": "<title of the paper>",
       "author": [{"family": "<family name>", "given": "<given name>"}],
