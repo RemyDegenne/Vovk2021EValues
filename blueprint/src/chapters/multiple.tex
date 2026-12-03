@@ -27,16 +27,24 @@ hypotheses} of a probability measure $Q$ are $I_Q = \{k \mid Q \in H_k\}$ (LMLEx
 
 \begin{lemma}[{\cite[§5]{VW21}}]
   \label{lem:alg1-eq}
-  \uses{def:alg1}
-  Algorithm~1 computes \cite[(13)]{VW21}: $e^*_k = \min_{I \ni k} \frac{1}{|I|} \sum_{i \in I} e_i$.
+  \lean{Vovk2021EValues.algorithm1_le_sum_div_card, Vovk2021EValues.algorithm1_eq_adjustedEValue}
+  \leanok
+  \uses{def:alg1, lem:sorted-sums}
+  Algorithm~1 computes \cite[(13)]{VW21}: $e^*_k = \min_{I \ni k} \frac{1}{|I|} \sum_{i \in I} e_i$,
+  the adjusted e-value of the arithmetic means (LMLExplore's \texttt{adjustedEValue} of the
+  \texttt{meanECollection}).
 \end{lemma}
 
 \begin{proof}
-  Among the sets $I \ni k$ of a given size, the mean is smallest when $I \setminus \{k\}$ holds the
-  smallest other e-values (LMLExplore's \texttt{adjustedEValue\_meanECollection}). Adding to
-  $\{k\} \cup \{\pi(1), \dots, \pi(i)\}$ an e-value at least $e_k$, at least the current mean, does
-  not decrease the mean, so the minimum is reached with the $i \le k - 1$ smallest e-values, which
-  precede $k$ in the sorted order.
+  \leanok
+  Each term of the minimum of Algorithm~1 is the mean over $\{k\} \cup \{\pi(1), \dots, \pi(i)\}$,
+  a set containing $k$, so that the minimum over the sets is at most $e^*_k$. Conversely, let
+  $I \ni k$ have $s + 1$ elements, and let $m$ be the position of $k$ in the sorted order. If
+  $s \le m - 1$, the $s$ smallest e-values have a sum at most that of $I \setminus \{k\}$
+  (Lemma~\ref{lem:sorted-sums}), and they precede $k$, so that the term $i = s$ of Algorithm~1 is
+  at most the mean over $I$. Otherwise, the term $i = m - 1$ is the mean of the $m$ smallest
+  e-values, $e_k$ the last of them, which is at most the mean of the $s + 1 \ge m$ smallest
+  e-values, hence at most the mean over $I$ (Lemma~\ref{lem:sorted-sums}).
 \end{proof}
 
 \begin{definition}[Algorithm 2]
@@ -59,6 +67,7 @@ hypotheses} of a probability measure $Q$ are $I_Q = \{k \mid Q \in H_k\}$ (LMLEx
 \end{theorem}
 
 \begin{proof}
+  \leanok
   For Algorithm~1, by Lemma~\ref{lem:alg1-eq} the output is the adjusted e-value of the arithmetic
   means, $e^*_k = \min_{I \ni k} \MK(e_I)$, below the arithmetic mean $E_Q$ of $E_k$, $k \in I_Q$,
   which witnesses family-wise validity (LMLExplore's \texttt{isFamilyWiseValid\_adjustedEValue}).

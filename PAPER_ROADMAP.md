@@ -12,11 +12,12 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R4 | Family-wise validity and the adjusted e-values of arithmetic means | exists | `ProbabilityTheory.IsFamilyWiseValid` | – | |
 | R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
 | R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | todo | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
-| R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | todo | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean` |
+| R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | proved | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean`, `ForLMLExplore/Probability/Martingale/CondEVariable.lean` |
 | R8 | E-to-p calibrators defined by validity on every probability space | paper | | proved | `VW2021/EToP.lean` |
 | R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | todo | `VW2021/PMerging.lean` |
-| R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | todo | `VW2021/Algorithms.lean` |
+| R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | proved | `VW2021/Algorithms.lean` |
 | R11 | A p-to-e calibrator equal to `x⁻¹` at a point `p ∈ (0, 1]` is `p⁻¹ 𝟙[0, p]` away from `0` | staged | S1 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
+| R12 | Sums and means of the smallest values of a monotone family indexed by `Fin n` | staged | S2 | proved | `ForLMLExplore/Algebra/Order/BigOperators/Fin.lean` |
 
 ## Notes
 
@@ -47,12 +48,27 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   conditional e-variable, `IsCondEVar`, given those before it), with `ι` a linear order, and
   derive the independent case. No new name is needed; the existing theorem keeps its name with
   the weaker hypothesis, or becomes a corollary of the sequential one. EValues 8.3 cites the
-  family-wise valid adjustments of [VW21, Theorem 5.1].
+  family-wise valid adjustments of [VW21, Theorem 5.1]. Proved: the sequential version is
+  `isFamilyWiseValid_prod_min_mul_of_isCondEVar` (`[LinearOrder ι]`), on top of
+  `lintegral_finsetProd_le_of_isCondEVar` (the products of sequential conditional e-variables over
+  a `Finset` of a linear order, which generalizes `lintegral_prod_le_of_isCondEVar` from `Fin K`)
+  and `IsEVar.isCondEVar_of_indep`; independence gives sequentiality by
+  `isCondEVar_of_iIndepFun_trueNulls`, so that `isFamilyWiseValid_prod_min_mul` is a corollary
+  (see the module docstring of the `ClosedTesting.lean` file). LMLExplore's theorem has no order on
+  `ι`: the port can keep its statement and take the order of `Fintype.equivFin ι`
+  (`LinearOrder.lift'`) in its proof.
 - R9: the LMLRoadmaps EValues roadmap places the merging of dependent p-values [RW, Chapter 12]
   outside its scope, so this stays in the paper.
+- R10: `algorithm1_eq_adjustedEValue` identifies Algorithm 1 with LMLExplore's
+  `adjustedEValue (meanECollection E)`; it compares each set directly with a term of the
+  algorithm, through R12, rather than through `adjustedEValue_meanECollection`.
 - R11: `IsPToECalibrator.mul_add_tsub_mul_le_one` and `IsPToECalibrator.eq_indicator_of_eq_inv`,
   the last section of `ForLMLExplore/EValues/Calibrator.lean`, which R5 shares; [VW21, Remark 2.3].
   EValues 0.2 lists the calibrator results it asks for, and this one is not among them.
+- R12: `Monotone.sum_filter_val_lt_card_le` (the first `#A` values of a monotone family have a sum
+  at most its sum over `A`, in any ordered additive monoid) and `Monotone.sum_filter_val_lt_div_le`
+  (the mean of the first `k` values of a monotone `ℝ≥0∞`-valued family grows with `k`); only R10
+  uses them.
 
 ## Proposed targets
 
@@ -63,3 +79,13 @@ A p-to-e calibrator `f` satisfies `f x ≤ x⁻¹` (`IsPToECalibrator.le_inv`). 
 `p ∈ (0, 1]`, then `f x = p⁻¹ 𝟙[0, p] x` for every `x ∈ (0, ∞]`: the bound is attained at a
 point only by the calibrator that bets everything on `{p-value ≤ p}` [VW21, Remark 2.3]. Place it
 in `EValues/Calibrator.lean`, after `IsPToECalibrator.le_inv`.
+
+### S2. Adjusted arithmetic means by sorting
+
+For e-values `E i`, `i : Fin K`, sorted increasingly by a permutation `σ` (Mathlib's
+`Tuple.sort`), the adjusted e-value of the mean e-collection at `k`, with `m` the sorted position
+of `k`, is the minimum over `i ≤ m` of the mean of `E k` and the `i` smallest e-values
+[VW21, §5, Algorithm 1 and (13)]: the closed formula behind the `O(K log K)` computation of the
+family-wise valid adjustments of the arithmetic means (EValues 8.3). It needs two order facts:
+for a monotone family indexed by `Fin n` (or a finite linear order), the sum of its first `#A`
+values is at most its sum over `A`, and the mean of its first `k` values is nondecreasing in `k`.

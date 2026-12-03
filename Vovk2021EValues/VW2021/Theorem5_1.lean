@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import LMLExplore.EValues.MultipleTesting.ClosedTesting
+public import Vovk2021EValues.ForLMLExplore.EValues.MultipleTesting.ClosedTesting
 public import Vovk2021EValues.VW2021.Algorithms
 
 /-!
@@ -49,7 +50,8 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {K : ℕ} {H : Fin K → Set (M
 `H k`, the outputs of Algorithm 1 are family-wise valid. -/
 theorem theorem_5_1_algorithm1 (hE : ∀ k, IsEVar (E k) (H k)) :
     IsFamilyWiseValid (fun k ω ↦ algorithm1 (fun i ↦ E i ω) k) H := by
-  sorry
+  simp_rw [algorithm1_eq_adjustedEValue]
+  exact (isECollection_meanECollection hE).isFamilyWiseValid_adjustedEValue
 
 /-- **Theorem 5.1, Algorithm 2** [VW21, Theorem 5.1]. For measurable `E k` that are, under every
 probability measure `P`, sequential e-variables among the true hypotheses of `P` (each `E k` with
@@ -59,7 +61,7 @@ theorem theorem_5_1_algorithm2 (hE : ∀ k, Measurable (E k))
     (hseq : ∀ (P : Measure Ω) [IsProbabilityMeasure P], ∀ k ∈ trueNulls H P,
       IsCondEVar (E k)
         (⨆ j ∈ trueNulls H P, ⨆ (_ : j < k), MeasurableSpace.comap (E j) inferInstance) {P}) :
-    IsFamilyWiseValid (fun k ω ↦ algorithm2 (fun i ↦ E i ω) k) H := by
-  sorry
+    IsFamilyWiseValid (fun k ω ↦ algorithm2 (fun i ↦ E i ω) k) H :=
+  isFamilyWiseValid_prod_min_mul_of_isCondEVar hE hseq
 
 end Vovk2021EValues
