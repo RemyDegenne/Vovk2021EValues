@@ -66,19 +66,59 @@ This chapter follows Section~4 of \cite{VW21}.
 
 \begin{remark}[{\cite[Remark 4.3]{VW21}}]
   \label{rem:4.3}
+  \lean{Vovk2021EValues.remark43Merging, Vovk2021EValues.lintegral_remark43Merging_pi,
+    Vovk2021EValues.isIEMerging_remark43Merging,
+    Vovk2021EValues.isPreciseIEMerging_remark43Merging,
+    Vovk2021EValues.isAdmissibleIEMerging_remark43Merging,
+    Vovk2021EValues.monotone_remark43Merging,
+    Vovk2021EValues.remark43Merging_ne_sum_mul_uStatistic,
+    Vovk2021EValues.exists_isAdmissibleIEMerging_not_le_sum_mul_uStatistic}
+  \leanok
   \uses{prop:4.1, ex:ustat}
   The function $f(e_1, e_2) = \frac12 \left(\frac{e_1}{1 + e_1} + \frac{e_2}{1 + e_2}\right)
-  (1 + e_1 e_2)$ is an admissible ie-merging function, by Proposition~\ref{prop:4.1}: for
-  independent $E_1, E_2$ with means $1$,
-  $\E\left[\frac{E_1}{1 + E_1}(1 + E_1 E_2)\right] = \E\left[\frac{E_1 + E_1^2}{1 + E_1}\right] = 1$,
-  and symmetrically. It is not a convex mixture of the U-statistics.
+  (1 + e_1 e_2)$ is an admissible ie-merging function, nondecreasing at finite arguments, and it
+  differs from every mixture $\sum_{n=0}^2 w_n U_n$ of the U-statistics, convex or not. So no
+  convex mixture of the U-statistics dominates it, and these mixtures do not form a complete class
+  of ie-merging functions.
 \end{remark}
+
+\begin{proof}
+  \leanok
+  For probability measures $\nu_1, \nu_2$ on $\ENN$ with means $m_1, m_2$, independence gives
+  \[
+    \int \frac{e_1}{1 + e_1}(1 + e_1 e_2) \, d(\nu_1 \otimes \nu_2)
+    = \int \frac{x}{1 + x} \, d\nu_1(x) + m_2 \int \frac{x^2}{1 + x} \, d\nu_1(x),
+  \]
+  which is at most $\int \frac{x}{1 + x}(1 + x) \, d\nu_1 \le m_1$ when $m_2 \le 1$, with
+  equality when $m_2 = 1$ and $m_1 < \infty$, and symmetrically. So $\int f \, d(\nu_1 \otimes
+  \nu_2) \le 1$ when $m_1, m_2 \le 1$, and $= 1$ when $m_1 = m_2 = 1$: $f$ is a precise
+  ie-merging function, hence admissible, as in Proposition~\ref{prop:4.1}; monotonicity is not
+  needed. Along the axis $e_2 = 0$, a mixture of the U-statistics is affine,
+  $w_0 + w_1 e_1 / 2$, while $f(e_1, 0) = \frac{e_1}{2(1 + e_1)}$ takes the values $0$, $1/4$ and
+  $1/3$ at $e_1 = 0, 1, 2$, which no affine function does. A convex mixture of the U-statistics is
+  an ie-merging function (Example~\ref{ex:ustat}); if it dominated $f$ at finite arguments, it
+  would equal $f$ there by admissibility.
+\end{proof}
 
 \begin{remark}[{\cite[§4]{VW21}}]
   \label{rem:se}
-  \uses{def:iemerging, prop:4.2}
+  \lean{ProbabilityTheory.IsSEMerging, ProbabilityTheory.IsAdmissibleSEMerging,
+    ProbabilityTheory.isSEMerging_iff_forall_isEVar, ProbabilityTheory.IsSEMerging.isIEMerging}
+  \leanok
+  \uses{def:iemerging, prop:4.2, lem:ustat-se, lem:se-le-prod, lem:se-perm}
   E-variables are sequential when $\E[E_k \mid E_1, \dots, E_{k-1}] \le 1$ for every $k$. The
   convex mixtures of the U-statistics are se-merging functions, merging sequential e-values, and
   they are admissible among them. Independent e-variables are sequential, so every se-merging
   function is an ie-merging function, and the product weakly dominates every se-merging function.
+  The convex mixtures of the U-statistics also merge e-variables that are sequential in any order.
 \end{remark}
+
+\begin{proof}
+  \leanok
+  LMLExplore defines se-merging functions through laws, the laws on $\ENN^K$ under which each
+  coordinate is a conditional e-variable given the previous ones, and its
+  \texttt{isSEMerging\_iff\_forall\_isEVar} shows that they are the functions merging sequential
+  e-variables, for any $\sigma$-algebras containing the past ones. Its
+  \texttt{IsSEMerging.isIEMerging} shows that se-merging functions are ie-merging. The rest is
+  Lemmas~\ref{lem:ustat-se}, \ref{lem:se-le-prod} and~\ref{lem:se-perm}.
+\end{proof}

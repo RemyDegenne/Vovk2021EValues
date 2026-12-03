@@ -193,6 +193,67 @@ provide, at the generality of the literature. Its Lean code goes to
   Lemma~\ref{lem:finset-prod-condevar}.
 \end{proof}
 
+\section{Merging sequential e-values}
+
+\begin{lemma}[{\cite[§4]{VW21}}]
+  \label{lem:ustat-se}
+  \lean{ProbabilityTheory.isSEMerging_tsum_mul, ProbabilityTheory.prod_mem_eq_martingaleMerging,
+    ProbabilityTheory.isSEMerging_prod_mem, ProbabilityTheory.isSEMerging_prod,
+    ProbabilityTheory.isSEMerging_uStatistic, ProbabilityTheory.isSEMerging_sum_mul_uStatistic,
+    ProbabilityTheory.isAdmissibleSEMerging_uStatistic, ProbabilityTheory.isAdmissibleSEMerging_prod,
+    ProbabilityTheory.isAdmissibleSEMerging_sum_mul_uStatistic}
+  \leanok
+  \uses{def:iemerging, ex:ustat}
+  For every set $I$ of indices, $e \mapsto \prod_{k \in I} e_k$ is an se-merging function, and so
+  are the U-statistics $U_n$ and their mixtures with total weight at most $1$. The U-statistics
+  $U_n$, $n \le K$, and their convex mixtures are admissible se-merging functions.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The product over $I$ is the martingale merging function that bets the whole capital on the
+  e-values of $I$ and nothing on the others, which is se-merging (LMLExplore's
+  \texttt{isSEMerging\_martingaleMerging}); the U-statistics average such products, and mixtures
+  of se-merging functions with total weight at most $1$ are se-merging, by linearity of the
+  integral. The U-statistics $U_n$, $n \le K$, and their convex mixtures are admissible
+  ie-merging functions (Example~\ref{ex:ustat}), and an se-merging function that is admissible
+  among the ie-merging functions is admissible among the se-merging functions, which are
+  ie-merging (LMLExplore's \texttt{IsAdmissibleIEMerging.isAdmissibleSEMerging}).
+\end{proof}
+
+\begin{lemma}[{\cite[§4]{VW21}}]
+  \label{lem:se-le-prod}
+  \lean{ProbabilityTheory.IsSEMerging.le_prod}
+  \leanok
+  \uses{prop:4.2}
+  The product weakly dominates every se-merging function $F$: $F(e) \le e_1 \cdots e_K$ for every
+  $e \in [1, \infty]^K$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  An se-merging function is ie-merging; apply Proposition~\ref{prop:4.2}.
+\end{proof}
+
+\begin{lemma}[{\cite[§4]{VW21}}]
+  \label{lem:se-perm}
+  \lean{ProbabilityTheory.uStatistic_comp_perm, ProbabilityTheory.IsSEMerging.isEVar_comp_of_perm,
+    ProbabilityTheory.isEVar_sum_mul_uStatistic_of_perm}
+  \leanok
+  \uses{lem:ustat-se}
+  Let $F$ be an se-merging function invariant under a permutation $\sigma$ of its arguments. If
+  $E_{\sigma(1)}, \dots, E_{\sigma(K)}$ are sequential, then $F(E_1, \dots, E_K)$ is an
+  e-variable. The U-statistics are invariant under all permutations, so their mixtures with total
+  weight at most $1$ merge e-variables that are sequential in any order.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $F(E_1, \dots, E_K) = F(E_{\sigma(1)}, \dots, E_{\sigma(K)})$, an se-merging function of
+  sequential e-variables. The U-statistics are invariant since a permutation of the indices
+  permutes the sets of $n$ indices.
+\end{proof}
+
 \section{Sums of the smallest values}
 
 \begin{lemma}

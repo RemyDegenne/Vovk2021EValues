@@ -18,6 +18,7 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | proved | `VW2021/Algorithms.lean` |
 | R11 | A p-to-e calibrator equal to `x⁻¹` at a point `p ∈ (0, 1]` is `p⁻¹ 𝟙[0, p]` away from `0` | staged | S1 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
 | R12 | Sums and means of the smallest values of a monotone family indexed by `Fin n` | staged | S2 | proved | `ForLMLExplore/Algebra/Order/BigOperators/Fin.lean` |
+| R13 | The U-statistics and their mixtures are admissible se-merging functions, and the product weakly dominates every se-merging function | target | EValues 7.2 | proved | `ForLMLExplore/EValues/Merging/Sequential.lean` |
 
 ## Notes
 
@@ -88,6 +89,22 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   at most its sum over `A`, in any ordered additive monoid) and `Monotone.sum_filter_val_lt_div_le`
   (the mean of the first `k` values of a monotone `ℝ≥0∞`-valued family grows with `k`); only R10
   uses them.
+- R13: EValues 7.2 defines se-merging functions and asks for the martingale merging functions
+  as the admissible ones [VW24, Corollary 1], and for the U-statistics as admissible ie-merging
+  functions [VW21, Propositions 4.1–4.2]; this is the se-merging side of [VW21, §4] ("Testing with
+  martingales"), which the paper uses to justify the product for sequential e-values. The port
+  goes to LMLExplore's `EValues/Merging/Sequential.lean`, after the admissible se-merging
+  functions: `isSEMerging_tsum_mul`, `prod_mem_eq_martingaleMerging` (the product over a set of
+  indices is the martingale merging function with the bets `1` on the set and `0` elsewhere),
+  `isSEMerging_prod_mem`, `isSEMerging_prod`, `isSEMerging_uStatistic`,
+  `isSEMerging_sum_mul_uStatistic`, `isAdmissibleSEMerging_uStatistic`,
+  `isAdmissibleSEMerging_prod`, `isAdmissibleSEMerging_sum_mul_uStatistic`,
+  `IsSEMerging.le_prod` (it imports `Merging/Independent/TwoPoint.lean`, which does not import
+  `Sequential.lean`), `IsSEMerging.isEVar_comp_of_perm` (a symmetric se-merging function merges
+  e-variables sequential in the order of a permutation) and `isEVar_sum_mul_uStatistic_of_perm`;
+  `uStatistic_comp_perm` belongs next to `uStatistic` in `Merging/Independent.lean`. The mixtures
+  take weights on `Fin (K + 1)`, where `isAdmissibleIEMerging_sum_mul_uStatistic` has
+  `Fin (Fintype.card ι + 1)`.
 
 ## Proposed targets
 

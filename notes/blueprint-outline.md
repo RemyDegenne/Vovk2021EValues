@@ -127,10 +127,16 @@ local copies.
 - `prop:4.2` **Proposition 4.2.** The product weakly dominates every ie-merging function. Lean:
   `proposition_4_2`. Uses: `IsIEMerging.le_prod` (exists).
 - `rem:4.3` Remark 4.3: `(e₁/(1+e₁) + e₂/(1+e₂))(1 + e₁e₂)/2` is an admissible ie-merging function
-  that is not a convex mixture of U-statistics. Secondary, new.
-- `ex:se` (§4, "Testing with martingales"): convex mixtures of U-statistics are se-merging, and
+  that is not a convex mixture of U-statistics. Secondary, new. Lean: `remark43Merging`,
+  `isAdmissibleIEMerging_remark43Merging` (precise, so admissible, with no monotonicity),
+  `remark43Merging_ne_sum_mul_uStatistic`,
+  `exists_isAdmissibleIEMerging_not_le_sum_mul_uStatistic` (`Remark4_3.lean`).
+- `rem:se` (§4, "Testing with martingales"): convex mixtures of U-statistics are se-merging, and
   the product weakly dominates every se-merging function. Secondary; partly exists
-  (`IsSEMerging.isIEMerging`, `isSEMerging_martingaleMerging`).
+  (`IsSEMerging.isIEMerging`, `isSEMerging_martingaleMerging`). The rest is Part II
+  (`lem:ustat-se`, `lem:se-le-prod`, `lem:se-perm`, R13):
+  `isAdmissibleSEMerging_sum_mul_uStatistic`, `IsSEMerging.le_prod`,
+  `isEVar_sum_mul_uStatistic_of_perm` (`ForLMLExplore/EValues/Merging/Sequential.lean`).
 
 ### Chapter "Multiple testing" (Section 5) — `chapters/multiple.tex`
 
