@@ -35,6 +35,7 @@ Section~3 states as facts: Propositions~C.1 and~E.5.
 \end{proposition}
 
 \begin{proof}
+  \leanok
   E-variables are almost surely finite, so $F(E_1, \dots, E_K) = F'(E_1, \dots, E_K)$ almost surely
   (LMLExplore's \texttt{IsEMerging.of\_le} and \texttt{IsIEMerging.of\_le}). If $F(e) = \infty$ at a
   finite $e$, independent e-variables $E_k \in \{0, e_k\}$ with $Q(E_k = e_k) > 0$ give
@@ -52,11 +53,11 @@ Section~3 states as facts: Propositions~C.1 and~E.5.
 \end{proposition}
 
 \begin{proof}
-  LMLExplore's \texttt{IsEMerging.exists\_isAdmissibleEMerging\_le} gives an admissible $G$ that
-  dominates $F$, and the admissible e-merging functions are the weighted means
-  $w_0 + \sum_k w_k e_k$ with $w \ge 0$ and $\sum_k w_k = 1$ at finite arguments
-  (\texttt{isAdmissibleEMerging\_iff}, from \cite[Theorem 1]{Wan25}). The weighted mean of $G$,
-  taken at every argument, is increasing, equal to $G$ at finite arguments, hence admissible.
+  \leanok
+  $F$ is dominated at finite arguments by a weighted mean $w_0 + \sum_k w_k e_k$ with $w \ge 0$
+  and $w_0 + \sum_k w_k = 1$ (LMLExplore's \texttt{IsEMerging.exists\_le\_add\_sum\_mul}, from
+  \cite[Theorem 1]{Wan25}). Such a weighted mean is an admissible e-merging function
+  (\texttt{isAdmissibleEMerging\_iff}), and it is increasing on $\ENN^K$.
 \end{proof}
 
 \begin{proposition}[{\cite[Proposition 3.1]{VW21}}]
@@ -88,9 +89,11 @@ Section~3 states as facts: Propositions~C.1 and~E.5.
 \end{theorem}
 
 \begin{proof}
+  \leanok
   The domination is LMLExplore's \texttt{IsEMerging.exists\_le\_add\_mul\_sum\_div\_card}, and the
   characterization \texttt{isAdmissibleEMerging\_iff\_of\_symmetric}, in which evaluating at $0$
-  gives $\lambda = F(0)$. LMLExplore proves them from the domination of every e-merging function by
+  gives $\lambda = F(0)$; conversely, $F(0) \le 1$ since $F$ is dominated by some
+  $\lambda + (1 - \lambda) \MK$, whose value at $0$ is $\lambda \le 1$. LMLExplore proves them from the domination of every e-merging function by
   a weighted mean \cite[Theorem 1]{Wan25}; the paper's proof, through Appendix~E of \cite{VW21}, is
   not formalized.
 \end{proof}

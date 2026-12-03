@@ -42,6 +42,14 @@ arguments, by an increasing admissible e-merging function. -/
 theorem proposition_E_5 (hF : IsEMerging F) :
     ∃ G, IsAdmissibleEMerging G ∧ Monotone G ∧
       ∀ e : ι → ℝ≥0, F (fun i ↦ e i) ≤ G (fun i ↦ e i) := by
-  sorry
+  have := Fintype.ofFinite ι
+  -- A weighted mean `w₀ + ∑ i, w i * e i` dominating `F`, with weights summing to `1`, is
+  -- admissible and increasing.
+  obtain ⟨w₀, w, hw, hle⟩ := hF.exists_le_add_sum_mul
+  refine ⟨fun e ↦ (w₀ : ℝ≥0∞) + ∑ i, (w i : ℝ≥0∞) * e i,
+    isAdmissibleEMerging_iff.2 ⟨by fun_prop, w₀, w, hw, fun e ↦ rfl⟩, fun e e' he ↦ ?_, hle⟩
+  dsimp only
+  gcongr with i
+  exact he i
 
 end Vovk2021EValues

@@ -60,6 +60,21 @@ theorem theorem_3_2_admissible_iff [Nonempty ι] (hF : IsEMerging F)
     (hsymm : ∀ (σ : Equiv.Perm ι) (e : ι → ℝ≥0), F (fun i ↦ e (σ i)) = F (fun i ↦ e i)) :
     IsAdmissibleEMerging F ↔ ∀ e : ι → ℝ≥0,
       F (fun i ↦ e i) = F 0 + (1 - F 0) * ((∑ i, (e i : ℝ≥0∞)) / Fintype.card ι) := by
-  sorry
+  rw [isAdmissibleEMerging_iff_of_symmetric hsymm]
+  -- At `e = 0`, the mixture `λ + (1 - λ) M_K` takes the value `λ`.
+  refine ⟨fun ⟨_, lam, _, heq⟩ e ↦ ?_, fun heq ↦ ⟨hF.measurable, ?_⟩⟩
+  · have hlam : F 0 = lam := by simpa [← Pi.zero_def] using heq 0
+    rw [heq e, hlam]
+  · -- `F 0` is finite and at most `1`, since `F` is dominated by some `λ + (1 - λ) M_K`.
+    obtain ⟨lam, hlam, hle⟩ := hF.exists_le_add_mul_sum_div_card hsymm
+    have hF0 : F 0 ≤ 1 := by
+      have h := hle 0
+      simp only [Pi.zero_apply, ENNReal.coe_zero, Finset.sum_const_zero, ENNReal.zero_div,
+        mul_zero, add_zero, ← Pi.zero_def] at h
+      exact h.trans (by exact_mod_cast hlam)
+    refine ⟨(F 0).toNNReal, by simpa using ENNReal.toNNReal_mono ENNReal.one_ne_top hF0,
+      fun e ↦ ?_⟩
+    rw [ENNReal.coe_toNNReal (ne_top_of_le_ne_top ENNReal.one_ne_top hF0)]
+    exact heq e
 
 end Vovk2021EValues
