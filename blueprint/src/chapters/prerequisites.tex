@@ -41,36 +41,87 @@ provide, at the generality of the literature. Its Lean code goes to
 
 \section{Exact merging functions}
 
-\begin{lemma}[{\cite[Proposition 4.1]{VW21}}]
-  \label{lem:exact-merging}
-  \uses{def:emerging}
-  Let $F : \ENN^K \to \ENN$ be measurable and nondecreasing at finite arguments, with
-  $\int F \, d\mu = 1$ for every probability measure $\mu$ whose coordinates have expectation $1$.
-  Then $F$ is an admissible e-merging function.
+\begin{lemma}
+  \label{lem:shift-monotone}
+  \lean{ProbabilityTheory.lintegral_le_lintegral_map_add}
+  \leanok
+  Let $F : \ENN^K \to \ENN$ be measurable and nondecreasing at finite arguments, $\mu$ a measure on
+  $\ENN^K$ whose coordinates are $\mu$-almost everywhere finite, and $c \in [0, \infty)^K$. Then
+  $\int F \, d\mu \le \int F(e + c) \, d\mu(e)$, the integral of $F$ under the image of $\mu$ by
+  $e \mapsto e + c$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
+  At $\mu$-almost every $e$, the coordinates of $e$ are finite, and $F(e) \le F(e + c)$ by
+  monotonicity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:exact-admissible}
+  \lean{ProbabilityTheory.IsEVar.isAdmissibleEVar_mergingNull}
+  \leanok
+  \uses{def:emerging}
+  Let $\mathcal{C}$ be a set of measures on $\ENN^K$, and $F$ an e-variable for its merging null,
+  the probability measures of $\mathcal{C}$ whose coordinates have expectation at most $1$. If
+  every point $e \in [0, \infty)^K$ is charged by a member $\mu$ of the merging null with
+  $\int F \, d\mu = 1$, then $F$ is an admissible e-variable for the merging null.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $G \ge F$ be an e-variable for the merging null, at finite arguments, and $e$ a finite point,
+  charged by a member $\mu$ with $\int F \, d\mu = 1$. Under $\mu$ the coordinates are almost
+  surely finite, so $G \ge F$ $\mu$-almost surely, and $\int G \, d\mu \le 1 = \int F \, d\mu$
+  gives $G = F$ $\mu$-almost surely, hence at $e$. The quasi-sure filter of the merging null is the
+  principal filter of the finite points (LMLExplore's
+  \texttt{quasiSure\_mergingNull\_eq\_principal}), so that $G \le F$ quasi-surely.
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 4.1]{VW21}}]
+  \label{lem:exact-merging}
+  \lean{ProbabilityTheory.isEMerging_of_monotone_of_lintegral_le_one,
+    ProbabilityTheory.IsEMerging.isAdmissibleEMerging_of_lintegral_eq_one,
+    ProbabilityTheory.isAdmissibleEMerging_of_monotone_of_lintegral_eq_one}
+  \leanok
+  \uses{def:emerging, lem:shift-monotone, lem:exact-admissible}
+  Let $F : \ENN^K \to \ENN$ be measurable and nondecreasing at finite arguments, with
+  $\int F \, d\mu = 1$ for every probability measure $\mu$ whose coordinates have expectation $1$.
+  Then $F$ is an admissible e-merging function. The e-merging property only needs
+  $\int F \, d\mu \le 1$ for these $\mu$, and admissibility needs no monotonicity: an e-merging
+  function with integral $1$ under these $\mu$ is admissible.
+\end{lemma}
+
+\begin{proof}
+  \leanok
   For $\mu$ with coordinates of expectation $m_k \le 1$, the coordinates are almost surely finite,
   and shifting coordinate $k$ by $1 - m_k$ gives a law with means $1$ under which the integral of
-  $F$ is at least $\int F \, d\mu$, by monotonicity: $F$ is an e-merging function. If an e-merging
-  function $G \ge F$ has $G(e) > F(e)$ at a finite $e$, then for small $p > 0$ the law
-  $p \delta_e + (1 - p) \delta_c$, with $c_k = (1 - p e_k)/(1 - p) \ge 0$, has means $1$, and the
-  integral of $G$ under it is larger than that of $F$, which is $1$; so $F$ is admissible, the
-  quasi-sure filter of the merging null being the principal filter of the finite points
-  (LMLExplore's \texttt{isAdmissibleEMerging\_iff\_isAdmissible}).
+  $F$ is at least $\int F \, d\mu$ (Lemma~\ref{lem:shift-monotone}): $F$ is an e-merging function.
+  A product of laws on $\ENN$ with means $1$ (of Bernoulli laws, LMLExplore's
+  \texttt{exists\_pi\_lintegral\_id\_eq\_one}) charges any given finite point and has coordinates
+  of expectation $1$, so Lemma~\ref{lem:exact-admissible} gives admissibility. The paper uses the
+  two-point laws $p \delta_e + (1 - p) \delta_c$ instead.
 \end{proof}
 
 \begin{lemma}[{\cite[Proposition 4.1]{VW21}}]
   \label{lem:exact-iemerging}
-  \uses{def:iemerging}
+  \lean{ProbabilityTheory.isIEMerging_of_monotone_of_lintegral_pi_le_one,
+    ProbabilityTheory.isPreciseIEMerging_of_monotone_of_lintegral_pi_eq_one,
+    ProbabilityTheory.isAdmissibleIEMerging_of_monotone_of_lintegral_pi_eq_one}
+  \leanok
+  \uses{def:iemerging, lem:shift-monotone}
   Let $F : \ENN^K \to \ENN$ be measurable and nondecreasing at finite arguments, with
   $\int F \, d(\mu_1 \otimes \dots \otimes \mu_K) = 1$ for all probability measures $\mu_k$ on
-  $\ENN$ with expectation $1$. Then $F$ is a precise, hence admissible, ie-merging function.
+  $\ENN$ with expectation $1$. Then $F$ is a precise, hence admissible, ie-merging function. The
+  ie-merging property only needs these integrals to be at most $1$.
 \end{lemma}
 
 \begin{proof}
-  As in Lemma~\ref{lem:exact-merging}, shifting each factor to mean $1$ gives the ie-merging
-  property. Admissibility is LMLExplore's \texttt{IsPreciseIEMerging.isAdmissibleIEMerging}.
+  \leanok
+  As in Lemma~\ref{lem:exact-merging}, shifting each factor $\mu_k$ by $1 - m_k$ gives factors
+  with means $1$, and the image of the product is the product of the images, so that
+  Lemma~\ref{lem:shift-monotone} gives the ie-merging property. Admissibility is LMLExplore's
+  \texttt{IsPreciseIEMerging.isAdmissibleIEMerging}.
 \end{proof}
 
 \section{Products of sequential e-variables}

@@ -11,7 +11,7 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R3 | ie-merging functions, the weak domination by the product and the admissible U-statistics | exists | `ProbabilityTheory.IsIEMerging` | – | |
 | R4 | Family-wise validity and the adjusted e-values of arithmetic means | exists | `ProbabilityTheory.IsFamilyWiseValid` | – | |
 | R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
-| R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | todo | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
+| R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | proved | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
 | R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | proved | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean`, `ForLMLExplore/Probability/Martingale/CondEVariable.lean` |
 | R8 | E-to-p calibrators defined by validity on every probability space | paper | | proved | `VW2021/EToP.lean` |
 | R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | todo | `VW2021/PMerging.lean` |
@@ -43,6 +43,16 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   arguments and expectation one under the laws with means one to the merging property, for
   e-merging and ie-merging functions, and the admissibility of such e-merging functions
   (admissibility is read at finite arguments, `isAdmissibleEMerging_iff_isAdmissible`).
+  Proved: `isEMerging_of_monotone_of_lintegral_le_one` and
+  `isIEMerging_of_monotone_of_lintegral_pi_le_one` (the merging property needs only an integral at
+  most `1` under the laws with means `1`), through the shift `lintegral_le_lintegral_map_add`;
+  `IsEVar.isAdmissibleEVar_mergingNull` (an e-variable for any merging null, exact under members
+  charging every finite point, is admissible; no monotonicity), whose case for e-merging functions
+  is `IsEMerging.isAdmissibleEMerging_of_lintegral_eq_one`, with the products of Bernoulli laws of
+  `exists_pi_lintegral_id_eq_one`; `isAdmissibleEMerging_of_monotone_of_lintegral_eq_one` and
+  `isAdmissibleIEMerging_of_monotone_of_lintegral_pi_eq_one` combine them. LMLExplore's
+  `IsPreciseIEMerging.isAdmissibleIEMerging` is a case of `IsEVar.isAdmissibleEVar_mergingNull`;
+  the port can derive it from it.
 - R7: generalize the hypothesis of `isFamilyWiseValid_prod_min_mul` from independence of the
   e-variables of the true nulls to their being sequential in the order of the indices (each a
   conditional e-variable, `IsCondEVar`, given those before it), with `ι` a linear order, and

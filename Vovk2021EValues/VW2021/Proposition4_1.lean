@@ -5,7 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import LMLExplore.EValues.Merging.Independent
+public import Vovk2021EValues.ForLMLExplore.EValues.Merging.Independent
 
 /-!
 # Proposition 4.1: exact merging functions are admissible
@@ -19,6 +19,12 @@ The vectors of e-variables enter through their joint laws: the probability measu
 `ι → ℝ≥0∞` whose coordinates have expectation `1`, and for independent e-variables the products
 `Measure.pi μ` of laws `μ i` on `ℝ≥0∞` with expectation `1`. The paper's functions are defined on
 `[0, ∞)^K` and increasing there, so that monotonicity is asked at finite arguments only.
+
+Both statements are specializations of the library-shaped
+`ProbabilityTheory.isAdmissibleEMerging_of_monotone_of_lintegral_eq_one` and
+`ProbabilityTheory.isAdmissibleIEMerging_of_monotone_of_lintegral_pi_eq_one`: shifting coordinates
+with means `m i ≤ 1` up by `1 - m i` gives the merging property, and a product of laws with
+means `1` charging any given finite point gives admissibility.
 
 ## Main statements
 
@@ -49,8 +55,8 @@ theorem proposition_4_1 [Finite ι] (hF : Measurable F)
     (hmono : ∀ e e' : ι → ℝ≥0, e ≤ e' → F (fun i ↦ e i) ≤ F (fun i ↦ e' i))
     (h : ∀ (μ : Measure (ι → ℝ≥0∞)) [IsProbabilityMeasure μ], (∀ i, ∫⁻ e, e i ∂μ = 1) →
       ∫⁻ e, F e ∂μ = 1) :
-    IsAdmissibleEMerging F := by
-  sorry
+    IsAdmissibleEMerging F :=
+  isAdmissibleEMerging_of_monotone_of_lintegral_eq_one hF hmono h
 
 /-- **Proposition 4.1, independent e-values** [VW21, Proposition 4.1]. A measurable `F`, increasing
 at finite arguments, whose integral is `1` against every product of probability measures on `ℝ≥0∞`
@@ -59,7 +65,7 @@ theorem proposition_4_1_ie [Fintype ι] (hF : Measurable F)
     (hmono : ∀ e e' : ι → ℝ≥0, e ≤ e' → F (fun i ↦ e i) ≤ F (fun i ↦ e' i))
     (h : ∀ (μ : ι → Measure ℝ≥0∞) [∀ i, IsProbabilityMeasure (μ i)], (∀ i, ∫⁻ x, x ∂μ i = 1) →
       ∫⁻ e, F e ∂Measure.pi μ = 1) :
-    IsAdmissibleIEMerging F := by
-  sorry
+    IsAdmissibleIEMerging F :=
+  isAdmissibleIEMerging_of_monotone_of_lintegral_pi_eq_one hF hmono h
 
 end Vovk2021EValues
