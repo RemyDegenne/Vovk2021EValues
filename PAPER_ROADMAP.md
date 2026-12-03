@@ -14,7 +14,7 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | proved | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
 | R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | proved | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean`, `ForLMLExplore/Probability/Martingale/CondEVariable.lean` |
 | R8 | E-to-p calibrators defined by validity on every probability space | paper | | proved | `VW2021/EToP.lean` |
-| R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | todo | `VW2021/PMerging.lean` |
+| R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | proved | `VW2021/PMerging.lean` |
 | R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | proved | `VW2021/Algorithms.lean` |
 | R11 | A p-to-e calibrator equal to `x⁻¹` at a point `p ∈ (0, 1]` is `p⁻¹ 𝟙[0, p]` away from `0` | staged | S1 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
 | R12 | Sums and means of the smallest values of a monotone family indexed by `Fin n` | staged | S2 | proved | `ForLMLExplore/Algebra/Order/BigOperators/Fin.lean` |
@@ -71,7 +71,10 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   `ι`: the port can keep its statement and take the order of `Fintype.equivFin ι`
   (`LinearOrder.lift'`) in its proof.
 - R9: the LMLRoadmaps EValues roadmap places the merging of dependent p-values [RW, Chapter 12]
-  outside its scope, so this stays in the paper.
+  outside its scope, so this stays in the paper. This includes Bonferroni's inequality for `K`
+  p-variables, `isPVar_card_mul_iInf`, which extends LMLExplore's `IsPVar.two_mul_min` from two
+  p-variables; the coordinates of the joint laws of p-values are p-variables
+  (`isPVar_apply_pMergingNull`).
 - R10: `algorithm1_eq_adjustedEValue` identifies Algorithm 1 with LMLExplore's
   `adjustedEValue (meanECollection E)`; it compares each set directly with a term of the
   algorithm, through R12, rather than through `adjustedEValue_meanECollection`.

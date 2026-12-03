@@ -19,12 +19,71 @@ This chapter follows Section~6 of \cite{VW21}.
   that admissibility among all of them is stronger than the paper's.
 \end{definition}
 
+\begin{lemma}
+  \label{lem:pmerging-coord}
+  \lean{Vovk2021EValues.isPVar_apply_pMergingNull}
+  \leanok
+  \uses{def:pmerging}
+  The coordinates $p \mapsto p_k$ are p-variables for the joint laws of p-values.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The law of the coordinate $k$ is the marginal $k$, which is super-uniform.
+\end{proof}
+
 \begin{definition}[Bonferroni]
   \label{def:bonferroni}
   \lean{Vovk2021EValues.bonferroni}
   \leanok
   The Bonferroni function \cite[(17)]{VW21} is $p \mapsto \min(K \min_k p_k, 1)$.
 \end{definition}
+
+\begin{lemma}[Bonferroni's inequality]
+  \label{lem:bonferroni-ineq}
+  \lean{Vovk2021EValues.isPVar_card_mul_iInf}
+  \leanok
+  For $K \ge 1$ p-variables $P_1, \dots, P_K$, whatever their dependence, $K \min_k P_k$ is a
+  p-variable.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The minimum is attained, so that, by the union bound,
+  $Q(K \min_k P_k \le \alpha) \le \sum_k Q(P_k \le \alpha / K) \le K \cdot \alpha / K = \alpha$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:bonferroni-pmerging}
+  \lean{Vovk2021EValues.isPMerging_bonferroni}
+  \leanok
+  \uses{def:pmerging, def:bonferroni, lem:pmerging-coord, lem:bonferroni-ineq}
+  The Bonferroni function is a p-merging function.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Bonferroni's inequality for the coordinates, and a p-variable capped at $1$ is a p-variable.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:bonferroni-law}
+  \lean{Vovk2021EValues.sum_dirac_update_mem_pMergingNull}
+  \leanok
+  \uses{def:pmerging}
+  Let $v \in [0, 1]^K$ and $c, \epsilon \ge 0$ with $c + \epsilon \le v_k$ for every $k$ and
+  $Kc + \epsilon \le 1$. Let $u^k$ be the point with coordinate $k$ equal to $c$ and the others
+  equal to $1$. The law with mass $c$ at each $u^k$, mass $\epsilon$ at $v$ and the rest at
+  $(1, \dots, 1)$ is a joint law of p-values.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Its points lie in $[0, 1]^K$. The marginal $k$ has mass $c$ at $c$, mass $\epsilon$ at $v_k$ and
+  the rest at $1$. For $\alpha \ge 1$ its mass of $[0, \alpha]$ is at most $1 \le \alpha$. For
+  $\alpha < 1$, it is at most $c + \epsilon \le v_k \le \alpha$ if $v_k \le \alpha$, and otherwise
+  at most $c$ if $c \le \alpha$ and $0$ if not.
+\end{proof}
 
 \begin{proposition}[{\cite[Proposition 6.1]{VW21}}]
   \label{prop:6.1}
@@ -35,24 +94,20 @@ This chapter follows Section~6 of \cite{VW21}.
 \end{proposition}
 
 \begin{proof}
-  It is a p-merging function by the union bound:
-  $Q(K \min_k P_k \le \alpha) \le \sum_k Q(P_k \le \alpha / K) \le \alpha$. Let $G \le B$ be a
-  p-merging function, $B$ the Bonferroni function, and suppose $G(v) < B(v)$ at some
-  $v \in [0, 1]^K$; let $p = \min_k v_k$.
+  \leanok
+  \uses{lem:bonferroni-pmerging, lem:bonferroni-law}
+  It is a p-merging function by Lemma~\ref{lem:bonferroni-pmerging}. Let $G \le B$ be a
+  p-merging function, $B$ the Bonferroni function, and suppose that $a = G(v) < B(v)$ at some
+  $v \in [0, 1]^K$; let $m = \min_k v_k$. Then $a < 1$ and $a < Km$. Let $c = a / K < m$ and
+  $\epsilon = \min(m - c, 1 - a) > 0$, so that $c + \epsilon \le m \le v_k$ for every $k$ and
+  $Kc + \epsilon = a + \epsilon \le 1$, and let $\mu$ be the law of
+  Lemma~\ref{lem:bonferroni-law}, a joint law of p-values. At its points $u^k$,
+  $G(u^k) \le B(u^k) \le K u^k_k = Kc = a$, and $G(v) = a$, so that
+  $\mu(G \le a) \ge Kc + \epsilon = a + \epsilon > a$: $G$ is not a p-merging function.
 
-  If $B(v) < 1$, then $Kp < 1$ and there is $\epsilon \in (0, p)$ with $G(v) < K(p - \epsilon)$.
-  Let $u^k$ be the point with coordinate $k$ equal to $p - \epsilon$ and the others equal to $1$,
-  and $\mu$ the law with mass $p - \epsilon$ at each $u^k$, mass $\epsilon$ at $v$ and the rest at
-  $(1, \dots, 1)$. Its marginals are super-uniform, as $v_k \ge p$. As $G(u^k) \le B(u^k) =
-  K(p - \epsilon)$, $\mu(G \le K(p - \epsilon)) \ge K(p - \epsilon) + \epsilon$, so $G$ is not a
-  p-merging function. The paper uses the point $(p, \dots, p)$ in place of $v$ and the
-  monotonicity of $G$.
-
-  If $B(v) = 1$, then $p \ge 1/K$ and $\alpha = G(v) < 1$. Let $u^k$ have coordinate $k$ equal to
-  $\alpha / K$ and the others equal to $1$, and $\mu$ put mass $\alpha / K$ at each $u^k$, a mass
-  $\epsilon \le (1 - \alpha) / K$ at $v$ and the rest at $(1, \dots, 1)$. Its marginals are
-  super-uniform, and $\mu(G \le \alpha) \ge \alpha + \epsilon$. The paper derives this case from
-  the first one by monotonicity.
+  The paper puts the mass $\epsilon$ at the point $(m, \dots, m)$ rather than at $v$ and uses the
+  monotonicity of $G$, in two cases, $B(v) < 1$ and $B(v) = 1$, the second derived from the first
+  by monotonicity. With the point $v$ itself, one case suffices and $G$ need not be increasing.
 \end{proof}
 
 \begin{example}[{\cite[§6]{VW21}}]

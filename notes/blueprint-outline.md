@@ -151,8 +151,21 @@ local copies.
 
 - `def:pmerging` (§6): p-merging functions, domination, admissibility. Lean: `pMergingNull`,
   `IsPMerging`, `IsAdmissiblePMerging`, `bonferroni` (`PMerging.lean`).
+- `lem:pmerging-coord`: the coordinates are p-variables for the joint laws of p-values. Lean:
+  `isPVar_apply_pMergingNull` (`PMerging.lean`).
+- `lem:bonferroni-ineq`: Bonferroni's inequality, `K min_k P_k` is a p-variable for any p-variables
+  `P_1, …, P_K`. Lean: `isPVar_card_mul_iInf` (`PMerging.lean`); it extends LMLExplore's
+  `IsPVar.two_mul_min`, and stays with R9 (merging dependent p-values is outside the EValues
+  roadmap).
+- `lem:bonferroni-pmerging`: the Bonferroni function is p-merging. Lean: `isPMerging_bonferroni`.
+- `lem:bonferroni-law`: the law with mass `c` at each `u^k = (1, …, c, …, 1)`, mass `ε` at `v` and
+  the rest at `(1, …, 1)` is a joint law of p-values when `c + ε ≤ min v`, `Kc + ε ≤ 1`. Lean:
+  `sum_dirac_update_mem_pMergingNull`.
 - `prop:6.1` **Proposition 6.1.** The Bonferroni p-merging function `K min p ∧ 1` is admissible.
-  Lean: `proposition_6_1`.
+  Lean: `proposition_6_1`. Route: for `G ≤ B` with `a = G v < B v`, take `c = a / K`,
+  `ε = min (min v - c) (1 - a)` and the law of `lem:bonferroni-law`, which gives mass `a + ε` to
+  `{G ≤ a}`. One case and no monotonicity, where the paper puts `ε` at `(min v, …, min v)` and
+  uses that `G` is increasing, in two cases.
 - `ex:ruger` (§6, "Connections to e-merging functions"): `(k/K) e_[k]` is a precise, inadmissible
   e-merging function; `(K^{1/r-1} ∧ 1) M_{r,K}` is a precise e-merging function, admissible iff
   `r = 1`; `max_k (k/K) e_[k]` is e-merging. Secondary, new.
