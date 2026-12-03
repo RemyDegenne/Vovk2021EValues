@@ -10,12 +10,13 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R2 | E-merging functions, their domination by weighted means and the symmetric minimal complete class | exists | `ProbabilityTheory.IsEMerging` | – | |
 | R3 | ie-merging functions, the weak domination by the product and the admissible U-statistics | exists | `ProbabilityTheory.IsIEMerging` | – | |
 | R4 | Family-wise validity and the adjusted e-values of arithmetic means | exists | `ProbabilityTheory.IsFamilyWiseValid` | – | |
-| R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | todo | `ForLMLExplore/EValues/Calibrator.lean` |
+| R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
 | R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | todo | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
 | R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | todo | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean` |
-| R8 | E-to-p calibrators defined by validity on every probability space | paper | | todo | `VW2021/EToP.lean` |
+| R8 | E-to-p calibrators defined by validity on every probability space | paper | | proved | `VW2021/EToP.lean` |
 | R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | todo | `VW2021/PMerging.lean` |
 | R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | todo | `VW2021/Algorithms.lean` |
+| R11 | A p-to-e calibrator equal to `x⁻¹` at a point `p ∈ (0, 1]` is `p⁻¹ 𝟙[0, p]` away from `0` | staged | S1 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
 
 ## Notes
 
@@ -33,6 +34,9 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 - R5: EValues 0.2, its e-to-p bullet, states the domination for an antitone `g` with `g ∘ E` a
   p-variable for every e-variable `E` on the unit interval, with no definition of e-to-p
   calibrators; the port goes to LMLExplore's `EValues/Calibrator.lean`, without R8's definition.
+  The item is `IsEVar.isPVar_min_one_inv` and `min_one_inv_le_of_isPVar_comp`, the first section
+  of the file; the latter needs no monotonicity of `g`, and the theorem of EValues 0.2 is the case
+  of an antitone `g`.
 - R6: EValues 7.2 cites [VW21, Propositions 4.1–4.2]; LMLExplore has the step from precise to
   admissible for ie-merging functions. The port adds the step from monotonicity at finite
   arguments and expectation one under the laws with means one to the merging property, for
@@ -46,5 +50,16 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   family-wise valid adjustments of [VW21, Theorem 5.1].
 - R9: the LMLRoadmaps EValues roadmap places the merging of dependent p-values [RW, Chapter 12]
   outside its scope, so this stays in the paper.
+- R11: `IsPToECalibrator.mul_add_tsub_mul_le_one` and `IsPToECalibrator.eq_indicator_of_eq_inv`,
+  the last section of `ForLMLExplore/EValues/Calibrator.lean`, which R5 shares; [VW21, Remark 2.3].
+  EValues 0.2 lists the calibrator results it asks for, and this one is not among them.
 
 ## Proposed targets
+
+### S1. Calibrators that attain the bound `x ↦ x⁻¹`
+
+A p-to-e calibrator `f` satisfies `f x ≤ x⁻¹` (`IsPToECalibrator.le_inv`). Prove that for
+`0 ≤ a ≤ b ≤ 1`, `a f a + (b - a) f b ≤ ∫₀¹ f ≤ 1`, and deduce that if `f p = p⁻¹` for some
+`p ∈ (0, 1]`, then `f x = p⁻¹ 𝟙[0, p] x` for every `x ∈ (0, ∞]`: the bound is attained at a
+point only by the calibrator that bets everything on `{p-value ≤ p}` [VW21, Remark 2.3]. Place it
+in `EValues/Calibrator.lean`, after `IsPToECalibrator.le_inv`.

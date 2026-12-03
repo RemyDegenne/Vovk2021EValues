@@ -27,27 +27,44 @@ $[0, 1]$, for which the condition at levels $\alpha \in (0, 1)$ is equivalent.
   (\texttt{ProbabilityTheory.IsAdmissiblePToECalibrator}).
 \end{definition}
 
+\begin{lemma}
+  \label{lem:calibrator-extension}
+  \lean{Vovk2021EValues.isPToECalibrator_indicator_Iic_one}
+  \leanok
+  \uses{def:calibrator}
+  A function $f : \ENN \to \ENN$, decreasing on $[0, 1]$ with $\int_0^1 f \le 1$, becomes a
+  calibrator in LMLExplore's sense once it is set to $0$ on $(1, \infty]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The extension is decreasing, as it is $0$ on $(1, \infty]$ and nonnegative elsewhere, and it
+  has the same integral on $[0, 1]$ as $f$.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 2.1]{VW21}}]
   \label{prop:2.1}
   \lean{Vovk2021EValues.proposition_2_1_iff,
     Vovk2021EValues.proposition_2_1_admissible_iff}
   \leanok
-  \uses{def:calibrator}
+  \uses{def:calibrator, lem:calibrator-extension}
   A decreasing function $f : [0, 1] \to \ENN$ is a calibrator if and only if
   $\int_0^1 f \le 1$. It is admissible if and only if $f$ is upper semicontinuous, $f(0) = \infty$
   and $\int_0^1 f = 1$.
 \end{proposition}
 
 \begin{proof}
+  \leanok
   If $\int_0^1 f \le 1$ and $P$ is a p-variable, then $Q(P < x) \le x$ for every $x$, so $P$ is
   stochastically larger than a uniform variable $U$ on $[0, 1]$; as $f$ is decreasing,
   $\E[f(P)] \le \E[f(U)] = \int_0^1 f \le 1$
   (LMLExplore's \texttt{ProbabilityTheory.IsPToECalibrator.isEVar\_comp}, applied to the extension of
-  $f$ by $0$ on $(1, \infty]$, which agrees with $f$ on the values of $P$). Conversely, the identity
-  of $[0, 1]$ under the uniform measure is a p-variable with values in $[0, 1]$, and
-  $\E[f(U)] = \int_0^1 f$ (\texttt{ProbabilityTheory.isPToECalibrator\_iff\_isEVar}). The
-  characterization of admissibility is LMLExplore's
-  \texttt{ProbabilityTheory.isAdmissiblePToECalibrator\_iff}.
+  $f$ by $0$ on $(1, \infty]$ of Lemma~\ref{lem:calibrator-extension}, which agrees with $f$ on the
+  values of $P$). Conversely, the identity of $[0, 1]$ under the uniform measure, capped at $1$, is
+  a p-variable with values in $[0, 1]$ (LMLExplore's
+  \texttt{ProbabilityTheory.isExactPVar\_ofReal\_volume} and
+  \texttt{ProbabilityTheory.IsPVar.min\_one}), and $\E[f(U)] = \int_0^1 f$. The characterization of
+  admissibility is LMLExplore's \texttt{ProbabilityTheory.isAdmissiblePToECalibrator\_iff}.
 \end{proof}
 
 \begin{example}[{\cite[(1)--(2)]{VW21}}]
@@ -69,18 +86,33 @@ $[0, 1]$, for which the condition at levels $\alpha \in (0, 1)$ is equivalent.
 
 \begin{remark}[{\cite[Remark 2.3]{VW21}}]
   \label{rem:2.3}
+  \lean{ProbabilityTheory.IsPToECalibrator.le_inv,
+    ProbabilityTheory.IsPToECalibrator.mul_add_tsub_mul_le_one,
+    ProbabilityTheory.IsPToECalibrator.eq_indicator_of_eq_inv}
+  \leanok
   \uses{prop:2.1}
   Every calibrator satisfies $f(p) \le 1/p$ (LMLExplore's
   \texttt{ProbabilityTheory.IsPToECalibrator.le\_inv}). For $p \in (0, 1]$, $f(p) = 1/p$ holds only
-  for $f = \indic_{[0, p]} / p$ on $(0, 1]$: $\int_0^1 f \ge \int_0^p f \ge p f(p) = 1$ forces
-  $f = 1/p$ on $(0, p]$ and $f = 0$ on $(p, 1]$.
+  for $f = \indic_{[0, p]} / p$ on $(0, 1]$, and so on $(0, \infty]$. The value $f(0)$ can be any
+  value at least $1/p$; the paper claims $f = \indic_{[0, p]} / p$ on all of $[0, 1]$ (erratum E6).
 \end{remark}
+
+\begin{proof}
+  \leanok
+  For $0 \le a \le b \le 1$, as $f$ is decreasing, $a f(a) + (b - a) f(b) \le \int_0^a f +
+  \int_a^b f \le \int_0^1 f \le 1$. For $x \in (0, p]$, the case $a = x$, $b = p$ gives
+  $x f(x) + (p - x)/p \le 1 = x/p + (p - x)/p$, so $f(x) \le 1/p = f(p) \le f(x)$. For
+  $x \in (p, 1]$, the case $a = p$, $b = x$ gives $1 + (x - p) f(x) \le 1$, so $f(x) = 0$; and
+  $f = 0$ on $(1, \infty]$.
+\end{proof}
 
 \section{E-to-p calibrators}
 
 \begin{definition}[E-to-p calibrator]
   \label{def:etop}
-  \lean{Vovk2021EValues.IsEToPCalibrator}
+  \lean{Vovk2021EValues.IsEToPCalibrator, Vovk2021EValues.IsEToPCalibrator.antitone,
+    Vovk2021EValues.IsEToPCalibrator.le_one, Vovk2021EValues.IsEToPCalibrator.measurable,
+    Vovk2021EValues.IsEToPCalibrator.isPVar_comp}
   \leanok
   A decreasing function $g : \ENN \to [0, 1]$ is an \emph{e-to-p calibrator} if, for every
   probability space $(\Omega, \mathcal A, Q)$ and every e-variable $E$, $g(E)$ is a p-variable. For
@@ -88,21 +120,42 @@ $[0, 1]$, for which the condition at levels $\alpha \in (0, 1)$ is equivalent.
   a minimal one.
 \end{definition}
 
+\begin{lemma}[{\cite[Proposition 2.2]{VW21}}]
+  \label{lem:etop-iff}
+  \lean{Vovk2021EValues.IsEToPCalibrator.min_one_inv_le, Vovk2021EValues.isEToPCalibrator_iff,
+    Vovk2021EValues.isEToPCalibrator_iff_isPVar_comp}
+  \leanok
+  \uses{def:etop, lem:etop-valid, lem:etop-le}
+  A decreasing function $g : \ENN \to [0, 1]$ is an e-to-p calibrator if and only if
+  $\min(1, 1/t) \le g(t)$ for every $t$, if and only if $g(E)$ is a p-variable for every
+  e-variable $E$ on the unit interval with the uniform measure.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  An e-to-p calibrator turns the e-variables of the unit interval into p-variables, as the unit
+  interval with the uniform measure is a probability space; Lemma~\ref{lem:etop-le} then gives
+  $\min(1, 1/t) \le g(t)$. Conversely, if $\min(1, 1/t) \le g(t)$ for every $t$ and $E$ is an
+  e-variable, then $\min(1, 1/E) \le g(E)$, and $\min(1, 1/E)$ is a p-variable
+  (Lemma~\ref{lem:etop-valid}), so $g(E)$, which is measurable as $g$ is monotone, is one too.
+\end{proof}
+
 \begin{proposition}[{\cite[Proposition 2.2]{VW21}}]
   \label{prop:2.2}
   \lean{Vovk2021EValues.proposition_2_2_isEToPCalibrator,
     Vovk2021EValues.proposition_2_2_le, Vovk2021EValues.proposition_2_2_minimal_iff}
   \leanok
-  \uses{def:etop, lem:etop-le}
+  \uses{def:etop, lem:etop-iff}
   The function $t \mapsto \min(1, 1/t)$ is an e-to-p calibrator. It dominates every other e-to-p
   calibrator: $\min(1, 1/t) \le g(t)$ for every e-to-p calibrator $g$ and every $t$. In particular,
   it is the only admissible e-to-p calibrator.
 \end{proposition}
 
 \begin{proof}
-  The first statement is Markov's inequality: $Q(\min(1, 1/E) \le \epsilon) = Q(E \ge 1/\epsilon)
-  \le \epsilon$ for $\epsilon \in (0, 1)$ (LMLExplore's \texttt{IsEVar.isPVar\_inv} and
-  \texttt{IsPVar.min\_one}). The domination is Lemma~\ref{lem:etop-le}, applied on the unit interval
-  with the uniform measure, a probability space of the definition. The last statement follows from
-  the first two.
+  \leanok
+  The first two statements are Lemma~\ref{lem:etop-iff}: $t \mapsto \min(1, 1/t)$ is decreasing,
+  with values in $[0, 1]$, and the first statement is Markov's inequality
+  (Lemma~\ref{lem:etop-valid}). The last statement follows from the first two: an admissible
+  e-to-p calibrator $g$ is above $\min(1, 1/t)$, an e-to-p calibrator, so it is equal to it; and
+  $\min(1, 1/t)$ is below every e-to-p calibrator, so it is minimal.
 \end{proof}

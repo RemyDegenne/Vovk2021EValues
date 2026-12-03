@@ -39,19 +39,24 @@ namespace Vovk2021EValues
 
 /-- **Proposition 2.2, validity** [VW21, Proposition 2.2]. The function `t ↦ min 1 t⁻¹` is an e-to-p
 calibrator. -/
-theorem proposition_2_2_isEToPCalibrator : IsEToPCalibrator fun t ↦ min 1 t⁻¹ := by
-  sorry
+theorem proposition_2_2_isEToPCalibrator : IsEToPCalibrator fun t ↦ min 1 t⁻¹ :=
+  isEToPCalibrator_iff.2 ⟨fun _ _ hst ↦ min_le_min_left _ (ENNReal.inv_le_inv.2 hst),
+    fun _ ↦ min_le_left _ _, fun _ ↦ le_rfl⟩
 
 /-- **Proposition 2.2, domination** [VW21, Proposition 2.2]. Every e-to-p calibrator `g` satisfies
 `min 1 t⁻¹ ≤ g t`. -/
 theorem proposition_2_2_le {g : ℝ≥0∞ → ℝ≥0∞} (hg : IsEToPCalibrator g) (t : ℝ≥0∞) :
-    min 1 t⁻¹ ≤ g t := by
-  sorry
+    min 1 t⁻¹ ≤ g t :=
+  hg.min_one_inv_le t
 
 /-- **Proposition 2.2, admissibility** [VW21, Proposition 2.2]. The only admissible e-to-p
 calibrator is `t ↦ min 1 t⁻¹`. -/
 theorem proposition_2_2_minimal_iff {g : ℝ≥0∞ → ℝ≥0∞} :
     Minimal IsEToPCalibrator g ↔ g = fun t ↦ min 1 t⁻¹ := by
-  sorry
+  refine ⟨fun hg ↦ ?_, ?_⟩
+  · exact le_antisymm (hg.2 proposition_2_2_isEToPCalibrator hg.1.min_one_inv_le)
+      hg.1.min_one_inv_le
+  · rintro rfl
+    exact ⟨proposition_2_2_isEToPCalibrator, fun h hh _ ↦ hh.min_one_inv_le⟩
 
 end Vovk2021EValues

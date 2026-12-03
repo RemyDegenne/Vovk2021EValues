@@ -42,8 +42,8 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       The arXiv sources of revision v4 are in source/. The blueprint is a derived artifact of this
-      project. The formalizer is not an author. Errors found in the paper, all typos that affect no
-      statement, are in notes/paper-errata.md.
+      project. The formalizer is not an author. Errors found in the paper, typos except for the
+      last claim of Remark 2.3, which fails at a single point (E6), are in notes/paper-errata.md.
 
 related_formalizations:
   - id: "https://github.com/LeanMachineLearning/LMLExplore"
@@ -117,7 +117,7 @@ alignment:
     - source: "prop:2.1 — Proposition 2.1, calibrators"
       lean: "Vovk2021EValues.proposition_2_1_iff"
       module: "Vovk2021EValues.VW2021.Proposition2_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:2.1 — Proposition 2.1, admissible calibrators"
       lean: "Vovk2021EValues.proposition_2_1_admissible_iff"
@@ -128,17 +128,17 @@ alignment:
     - source: "prop:2.2 — Proposition 2.2, validity of min(1, 1/t)"
       lean: "Vovk2021EValues.proposition_2_2_isEToPCalibrator"
       module: "Vovk2021EValues.VW2021.Proposition2_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:2.2 — Proposition 2.2, domination"
       lean: "Vovk2021EValues.proposition_2_2_le"
       module: "Vovk2021EValues.VW2021.Proposition2_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:2.2 — Proposition 2.2, the only admissible e-to-p calibrator"
       lean: "Vovk2021EValues.proposition_2_2_minimal_iff"
       module: "Vovk2021EValues.VW2021.Proposition2_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:3.1 — Proposition 3.1"
       lean: "Vovk2021EValues.proposition_3_1"

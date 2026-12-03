@@ -6,7 +6,7 @@ Each entry gives where the error is (the revision of the paper, the result, the 
 the error, the correction, the declarations that state the corrected form, the kind of error and
 when it was found. Entries are numbered `E1`, `E2`, … and never renumbered.
 
-None of these errors affects a statement of the paper.
+Only E6 affects a statement of the paper, the last claim of Remark 2.3, at a single point.
 
 ## E1. Section 5: Algorithm 2 does not compute (14)
 
@@ -65,3 +65,19 @@ None of these errors affects a statement of the paper.
   `Vovk2021EValues.theorem_5_1_algorithm1`.
 - **Kind:** typo.
 - **Found:** phase-1 statement check, 2026-12-03.
+
+## E6. Remark 2.3: the calibrators with `f(p) = 1/p` at `0`
+
+- **Where:** arXiv:1912.06116v4, Section 2, Remark 2.3, last sentence.
+- **Error:** "`f(p) = 1/p` is only possible in the extreme case `f = 1_{[0,p]}/p`". The value of a
+  calibrator at `0` is not constrained by its integral: for `p ∈ (0, 1]`, the function equal to
+  `∞` at `0`, to `1/p` on `(0, p]` and to `0` on `(p, 1]` is decreasing, with `∫₀¹ f = 1`, so it
+  is a calibrator (Proposition 2.1), and `f(p) = 1/p`, but it is not `1_{[0,p]}/p`. For `p = 0`,
+  `f(0) = ∞ = 1/0` holds for every admissible calibrator.
+- **Correction:** for `p ∈ (0, 1]`, `f(p) = 1/p` holds only when `f = 1_{[0,p]}/p` on `(0, 1]`.
+  The proof: for `0 ≤ a ≤ b ≤ 1`, `a f(a) + (b - a) f(b) ≤ ∫₀¹ f ≤ 1`; with `a = x ∈ (0, p]` and
+  `b = p` this gives `f(x) ≤ 1/p`, and with `a = p` and `b = x ∈ (p, 1]` it gives `f(x) = 0`.
+- **Lean:** `ProbabilityTheory.IsPToECalibrator.eq_indicator_of_eq_inv` states the corrected
+  form, for `p ≠ 0` and every `x ≠ 0` (calibrators vanish on `(1, ∞]`).
+- **Kind:** missing hypothesis (the claim fails at the single point `0`, and for `p = 0`).
+- **Found:** round of 2026-12-03 (slot 1), formalizing Remark 2.3.

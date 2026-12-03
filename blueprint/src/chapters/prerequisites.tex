@@ -8,16 +8,35 @@ provide, at the generality of the literature. Its Lean code goes to
 \section{E-to-p calibration}
 
 \begin{lemma}[{\cite[Proposition 2.4]{RW}; \cite[Proposition 2.2]{VW21}}]
-  \label{lem:etop-le}
-  Let $g : \ENN \to \ENN$ be antitone and such that $g(E)$ is a p-variable for every e-variable
-  $E$ on the unit interval with the uniform measure. Then $\min(1, 1/t) \le g(t)$ for every $t$.
+  \label{lem:etop-valid}
+  \lean{ProbabilityTheory.IsEVar.isPVar_min_one_inv}
+  \leanok
+  For a set of measures of mass at most one and an e-variable $E$ for it, $\min(1, 1/E)$ is a
+  p-variable.
 \end{lemma}
 
 \begin{proof}
-  For $t > 1$, the e-variable $E = t \indic_{[0, 1/t]}$ takes the value $t$ with probability $1/t$,
-  so $1/t \le Q(g(E) \le g(t)) \le g(t)$. For $t \le 1$, the constant e-variable $1$ gives
-  $1 = Q(g(1) \le g(1)) \le g(1) \le g(t)$, as $g$ is antitone. For $t = \infty$ there is nothing
-  to prove.
+  \leanok
+  Markov's inequality: $Q(1/E \le \epsilon) = Q(E \ge 1/\epsilon) \le \epsilon \E_Q[E] \le
+  \epsilon$ (LMLExplore's \texttt{ProbabilityTheory.IsEVar.isPVar\_inv}), and a p-variable capped
+  at $1$ is a p-variable for measures of mass at most one
+  (\texttt{ProbabilityTheory.IsPVar.min\_one}).
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 2.4]{RW}; \cite[Proposition 2.2]{VW21}}]
+  \label{lem:etop-le}
+  \lean{ProbabilityTheory.min_one_inv_le_of_isPVar_comp}
+  \leanok
+  Let $g : \ENN \to \ENN$ be such that $g(E)$ is a p-variable for every e-variable $E$ on the unit
+  interval with the uniform measure $Q$. Then $\min(1, 1/t) \le g(t)$ for every $t$. The function
+  $g$ need not be decreasing.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $A = \{x : x \le 1/t\}$, of measure $Q(A) = \min(1, 1/t)$. The function
+  $E = t \indic_A$ is an e-variable: $\E_Q[E] = t \min(1, 1/t) \le 1$. As $g(E) = g(t)$ on $A$
+  and $g(E)$ is a p-variable, $\min(1, 1/t) = Q(A) \le Q(g(E) \le g(t)) \le g(t)$.
 \end{proof}
 
 \section{Exact merging functions}

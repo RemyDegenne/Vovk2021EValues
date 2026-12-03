@@ -83,12 +83,18 @@ local copies.
   `isPToECalibrator_powCalibrator`, `isAdmissiblePToECalibrator_powCalibrator`,
   `powMixCalibrator_ofReal`. Secondary (not a headline result).
 - `def:etop` (§2): e-to-p calibrators. Lean: `IsEToPCalibrator` (new, `EToP.lean`).
+- `lem:etop-iff` (§2, Proposition 2.2): the e-to-p calibrators are the antitone `g ≤ 1` with
+  `min 1 t⁻¹ ≤ g`, and it is enough to test them on the unit interval. Lean:
+  `isEToPCalibrator_iff`, `isEToPCalibrator_iff_isPVar_comp` (`EToP.lean`). Uses `lem:etop-valid`,
+  `lem:etop-le`.
 - `prop:2.2` **Proposition 2.2.** `t ↦ min 1 t⁻¹` is an e-to-p calibrator; it is below every
   e-to-p calibrator; it is the only admissible one (`Minimal IsEToPCalibrator`). Lean:
   `proposition_2_2_isEToPCalibrator`, `proposition_2_2_le`, `proposition_2_2_minimal_iff`.
-  Uses: `IsEVar.isPVar_inv`, `IsPVar.min_one` (exist), `lem:etop-le` (Part II).
+  Uses: `lem:etop-iff`.
 - `rem:2.3` Remark 2.3: a calibrator satisfies `f p ≤ p⁻¹` (exists:
-  `IsPToECalibrator.le_inv`), with equality at `p ∈ (0, 1]` only for `f = 𝟙[0, p] / p`. Secondary.
+  `IsPToECalibrator.le_inv`), with equality at `p ∈ (0, 1]` only for `f = 𝟙[0, p] / p` on
+  `(0, ∞]` (erratum E6: not at `0`). Secondary; Lean:
+  `IsPToECalibrator.eq_indicator_of_eq_inv` (`ForLMLExplore/EValues/Calibrator.lean`, item R11).
 
 ### Chapter "Merging e-values" (Section 3 and Propositions C.1, E.5) — `chapters/merging.tex`
 
@@ -153,11 +159,13 @@ local copies.
 
 ## Part II: prerequisites (`Vovk2021EValues/ForLMLExplore/`, LMLExplore's layout)
 
-- `lem:etop-le` (`ForLMLExplore/EValues/Calibrator.lean`, namespace `ProbabilityTheory`): an
-  antitone `g` such that `g ∘ E` is a p-variable for every e-variable `E` on `[0, 1]` with
-  Lebesgue measure satisfies `min 1 t⁻¹ ≤ g t` [RW, Proposition 2.4; VW21, Proposition 2.2].
-  The two-point e-variables `t 𝟙[0, 1/t]` and `1`. LMLRoadmaps target EValues 0.2 (its e-to-p
-  bullet).
+- `lem:etop-valid` (`ForLMLExplore/EValues/Calibrator.lean`): `min 1 E⁻¹` is a p-variable for
+  every e-variable `E` (`IsEVar.isPVar_min_one_inv`), by Markov's inequality.
+- `lem:etop-le` (`ForLMLExplore/EValues/Calibrator.lean`, namespace `ProbabilityTheory`): a
+  `g` (antitone or not) such that `g ∘ E` is a p-variable for every e-variable `E` on `[0, 1]`
+  with Lebesgue measure satisfies `min 1 t⁻¹ ≤ g t` [RW, Proposition 2.4; VW21, Proposition 2.2]
+  (`min_one_inv_le_of_isPVar_comp`). The two-point e-variable `t 𝟙{x ≤ t⁻¹}`. LMLRoadmaps target
+  EValues 0.2 (its e-to-p bullet).
 - `lem:exact-merging` (`ForLMLExplore/EValues/Merging.lean`): a measurable `F`, nondecreasing at
   finite arguments, with `∫⁻ F ∂μ = 1` for every probability `μ` whose coordinates have
   expectation `1`, is an admissible e-merging function [VW21, Proposition 4.1]. Shift each

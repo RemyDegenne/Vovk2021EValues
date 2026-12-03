@@ -1,5 +1,6 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Vovk2021EValues.ForLMLExplore.EValues.Calibrator
 public import Vovk2021EValues.VW2021.Algorithms
 public import Vovk2021EValues.VW2021.EToP
 public import Vovk2021EValues.VW2021.PMerging
