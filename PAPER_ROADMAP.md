@@ -10,7 +10,7 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R2 | E-merging functions, their domination by weighted means and the symmetric minimal complete class | exists | `ProbabilityTheory.IsEMerging` | – | |
 | R3 | ie-merging functions, the weak domination by the product and the admissible U-statistics | exists | `ProbabilityTheory.IsIEMerging` | – | |
 | R4 | Family-wise validity and the adjusted e-values of arithmetic means | exists | `ProbabilityTheory.IsFamilyWiseValid` | – | |
-| R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | proved | `ForLMLExplore/EValues/Calibrator.lean` |
+| R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | PR #761 | `ForLMLExplore/EValues/Calibrator.lean` |
 | R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | proved | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
 | R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | proved | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean`, `ForLMLExplore/Probability/Martingale/CondEVariable.lean` |
 | R8 | E-to-p calibrators defined by validity on every probability space | paper | | proved | `VW2021/EToP.lean` |
@@ -37,7 +37,10 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   calibrators; the port goes to LMLExplore's `EValues/Calibrator.lean`, without R8's definition.
   The item is `IsEVar.isPVar_min_one_inv` and `min_one_inv_le_of_isPVar_comp`, the first section
   of the file; the latter needs no monotonicity of `g`, and the theorem of EValues 0.2 is the case
-  of an antitone `g`.
+  of an antitone `g`. PR #761 places it in LMLExplore's `EValues/PVariable.lean` instead, as
+  `IsEVar.isPVar_comp` (any measurable `f ≥ min 1 t⁻¹`, of which `IsEVar.isPVar_min_one_inv` is
+  the case `f t = min 1 t⁻¹`), `min_one_inv_le_of_isPVar_comp` and their equivalence
+  `isPVar_comp_iff_min_one_inv_le`; the bump replaces the local section by them.
 - R6: EValues 7.2 cites [VW21, Propositions 4.1–4.2]; LMLExplore has the step from precise to
   admissible for ie-merging functions. The port adds the step from monotonicity at finite
   arguments and expectation one under the laws with means one to the merging property, for
