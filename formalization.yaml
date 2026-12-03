@@ -7,9 +7,17 @@ version: "v0.4"
 project:
   name: "Vovk2021EValues"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A Lean 4 formalization of V. Vovk and R. Wang, E-values: calibration, combination and
+    applications (Ann. Statist. 49 (2021), arXiv:1912.06116v4): the main text, Sections 2 to 6
+    (calibrators and e-to-p calibrators, e-merging functions and the minimal complete class of
+    symmetric ones, merging independent e-values, the two family-wise valid algorithms for
+    multiple testing, the admissibility of Bonferroni's p-merging function), with Propositions C.1
+    and E.5, which the main text states as facts. It is built on LMLExplore (and through it LML,
+    Statlib, Tau Ceti and Mathlib), whose e-values library already contains most of the paper in a
+    more general form: e-variables and p-variables for arbitrary sets of measures, valued in
+    [0, ∞], and merging functions defined through the joint laws of the e-values, with no
+    monotonicity. Phase 1 states the headline results with sorry and freezes them as comparator
+    challenges; phase 2 proves them.
   authors:
     - "Remy Degenne"
   responsible_maintainers:
@@ -22,38 +30,60 @@ repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "E-values: Calibration, combination and applications"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Vladimir Vovk"
+      - "Ruodu Wang"
+    id: "Ann. Statist. 49(3) (2021), 1736–1754, doi:10.1214/20-AOS2020; arXiv:1912.06116v4, whose numbering the citations use"
+    type: "journal-article"
+    location: "Sections 2 to 6 (all numbered results), and Propositions C.1 and E.5; see status.scope"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv sources of revision v4 are in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author. Errors found in the paper, all typos that affect no
+      statement, are in notes/paper-errata.md.
 
-related_formalizations: []   # earlier or parallel formalizations of this paper, if any
+related_formalizations:
+  - id: "https://github.com/LeanMachineLearning/LMLExplore"
+    relationship: "builds-on"
+    note: >-
+      Its EValues/ folder (Calibrator, Merging, Merging/Independent, MultipleTesting/ClosedTesting)
+      already proves Propositions 2.1, 3.1, 4.2, E.5, Theorem 3.2, the ie-merging half of
+      Proposition 4.1 and Algorithm 2 for independent e-values, citing [VW21]; this project states
+      the paper's results on top of it and proves the rest.
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62F03"   # Parametric hypothesis testing
+    - "62J15"   # Paired and multiple comparisons; multiple testing
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-03): every numbered result of Sections 2 to 6, and Propositions C.1 and E.5,
+    stated in Vovk2021EValues/VW2021/, one file per result: Proposition 2.1 (prop:2.1,
+    proposition_2_1_iff, proposition_2_1_admissible_iff), Proposition 2.2 (prop:2.2,
+    proposition_2_2_isEToPCalibrator, proposition_2_2_le, proposition_2_2_minimal_iff),
+    Proposition 3.1 (prop:3.1, proposition_3_1), Theorem 3.2 (thm:3.2, theorem_3_2_exists_le,
+    theorem_3_2_admissible_iff), Proposition 4.1 (prop:4.1, proposition_4_1, proposition_4_1_ie),
+    Proposition 4.2 (prop:4.2, proposition_4_2), Theorem 5.1 (thm:5.1, theorem_5_1_algorithm1,
+    theorem_5_1_algorithm2), Proposition 6.1 (prop:6.1, proposition_6_1), Proposition C.1
+    (prop:C.1, proposition_C_1, proposition_C_1_ie), Proposition E.5 (prop:E.5, proposition_E_5).
+    Four are already proved from LMLExplore (proposition_2_1_admissible_iff, proposition_3_1,
+    theorem_3_2_exists_le, proposition_4_2). Unnumbered claims of the main text (the calibrators
+    (1)–(2), Remark 2.3, the U-statistics, Remark 4.3, se-merging, the e-merging analogues of
+    Rüger's and of the M-family in Section 6) are blueprint items, not headline results. The
+    appendices are out of scope except C.1 and E.5; the paper's proofs through Appendices D and E
+    are replaced by LMLExplore's route through laws and weighted means.
+  sorry_count: 13
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,11 +95,12 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
+  status: "agent-reviewed"
   reviewers: []
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were written and compared with the paper by an agent (Claude Opus 5.5)
+    on 2026-12-03; on the same day the user (Remy Degenne) chose to freeze them as agent-reviewed,
+    without a check of their own. Comparator checks that the project proves exactly them.
 
 alignment:
   namespace: "Vovk2021EValues"
@@ -78,11 +109,104 @@ alignment:
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
     Links relation, read "paper relation Lean": exactMatch, closeMatch, broadMatch (the Lean
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
-    notes/paper-errata.md when the paper had to be corrected.
+    notes/paper-errata.md when the paper had to be corrected. Common conventions: e- and p-values
+    in [0, ∞]; e-merging, ie-merging and p-merging functions defined through the joint laws of the
+    inputs and not required to be monotone (the paper's are increasing), so that statements about
+    all of them are more general; quantifiers over probability spaces range over Type.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "Vovk2021EValues.<name>"
-      module: "Vovk2021EValues.VW2021.<File>"
+    - source: "prop:2.1 — Proposition 2.1, calibrators"
+      lean: "Vovk2021EValues.proposition_2_1_iff"
+      module: "Vovk2021EValues.VW2021.Proposition2_1"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+    - source: "prop:2.1 — Proposition 2.1, admissible calibrators"
+      lean: "Vovk2021EValues.proposition_2_1_admissible_iff"
+      module: "Vovk2021EValues.VW2021.Proposition2_1"
+      status: "proved"
+      relation: "closeMatch"
+      note: "Calibrators are LMLExplore's IsPToECalibrator, defined by the integral and extended by 0 on (1, ∞]; proposition_2_1_iff shows the definitions agree."
+    - source: "prop:2.2 — Proposition 2.2, validity of min(1, 1/t)"
+      lean: "Vovk2021EValues.proposition_2_2_isEToPCalibrator"
+      module: "Vovk2021EValues.VW2021.Proposition2_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:2.2 — Proposition 2.2, domination"
+      lean: "Vovk2021EValues.proposition_2_2_le"
+      module: "Vovk2021EValues.VW2021.Proposition2_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:2.2 — Proposition 2.2, the only admissible e-to-p calibrator"
+      lean: "Vovk2021EValues.proposition_2_2_minimal_iff"
+      module: "Vovk2021EValues.VW2021.Proposition2_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:3.1 — Proposition 3.1"
+      lean: "Vovk2021EValues.proposition_3_1"
+      module: "Vovk2021EValues.VW2021.Proposition3_1"
+      status: "proved"
+      relation: "broadMatch"
+      note: "E-merging functions need not be increasing."
+    - source: "thm:3.2 — Theorem 3.2, domination"
+      lean: "Vovk2021EValues.theorem_3_2_exists_le"
+      module: "Vovk2021EValues.VW2021.Theorem3_2"
+      status: "proved"
+      relation: "broadMatch"
+      note: "E-merging functions need not be increasing."
+    - source: "thm:3.2 — Theorem 3.2, admissibility"
+      lean: "Vovk2021EValues.theorem_3_2_admissible_iff"
+      module: "Vovk2021EValues.VW2021.Theorem3_2"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Admissibility is maximality among all measurable e-merging functions, not only the increasing ones; for an increasing F the two agree (every e-merging function is dominated by an increasing one), and F need not be increasing."
+    - source: "prop:4.1 — Proposition 4.1, e-merging functions"
+      lean: "Vovk2021EValues.proposition_4_1"
+      module: "Vovk2021EValues.VW2021.Proposition4_1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "The hypothesis is stated for the joint laws of the e-variables; admissibility among all measurable e-merging functions is stronger than among the increasing ones."
+    - source: "prop:4.1 — Proposition 4.1, ie-merging functions"
+      lean: "Vovk2021EValues.proposition_4_1_ie"
+      module: "Vovk2021EValues.VW2021.Proposition4_1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "As proposition_4_1, with products of laws."
+    - source: "prop:4.2 — Proposition 4.2"
+      lean: "Vovk2021EValues.proposition_4_2"
+      module: "Vovk2021EValues.VW2021.Proposition4_2"
+      status: "proved"
+      relation: "broadMatch"
+      note: "ie-merging functions need not be increasing, and the bound holds on [1, ∞]^K."
+    - source: "thm:5.1 — Theorem 5.1, Algorithm 1"
+      lean: "Vovk2021EValues.theorem_5_1_algorithm1"
+      module: "Vovk2021EValues.VW2021.Theorem5_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:5.1 — Theorem 5.1, Algorithm 2"
+      lean: "Vovk2021EValues.theorem_5_1_algorithm2"
+      module: "Vovk2021EValues.VW2021.Theorem5_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:6.1 — Proposition 6.1"
+      lean: "Vovk2021EValues.proposition_6_1"
+      module: "Vovk2021EValues.VW2021.Proposition6_1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Admissibility among all p-merging functions, not only the increasing ones."
+    - source: "prop:C.1 — Proposition C.1, e-merging functions"
+      lean: "Vovk2021EValues.proposition_C_1"
+      module: "Vovk2021EValues.VW2021.PropositionC_1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "E-merging functions need not be increasing."
+    - source: "prop:C.1 — Proposition C.1, ie-merging functions (stated in Appendix C after the proof)"
+      lean: "Vovk2021EValues.proposition_C_1_ie"
+      module: "Vovk2021EValues.VW2021.PropositionC_1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "ie-merging functions need not be increasing."
+    - source: "prop:E.5 — Proposition E.5"
+      lean: "Vovk2021EValues.proposition_E_5"
+      module: "Vovk2021EValues.VW2021.PropositionE_5"
+      status: "stated"
+      relation: "broadMatch"
+      note: "The dominated function need not be increasing; the dominating one is increasing and admissible."

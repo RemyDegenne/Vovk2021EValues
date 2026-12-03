@@ -1,10 +1,20 @@
 # Vovk2021EValues
 
-A Lean 4 formalization of *<title of the paper>* (<authors>, <venue, year>), on top of
+A Lean 4 formalization of *E-values: calibration, combination and applications* (Vladimir Vovk
+and Ruodu Wang, Annals of Statistics 49 (2021), [arXiv:1912.06116](https://arxiv.org/abs/1912.06116)),
+on top of
 [LMLExplore](https://github.com/LeanMachineLearning/LMLExplore), and so of
 [LML](https://github.com/LeanMachineLearning/LML), [Tau Ceti](https://github.com/TauCetiProject/TauCeti)
 and [Mathlib](https://github.com/leanprover-community/mathlib4). Made from
 [lml-paper-template](https://github.com/LeanMachineLearning/lml-paper-template).
+
+It covers the main text, Sections 2 to 6: calibrators and e-to-p calibrators (Propositions 2.1,
+2.2), e-merging functions and the minimal complete class of the symmetric ones (Proposition 3.1,
+Theorem 3.2), merging independent e-values (Propositions 4.1, 4.2), the two family-wise valid
+algorithms for multiple testing (Theorem 5.1) and the admissibility of Bonferroni's p-merging
+function (Proposition 6.1), with Propositions C.1 and E.5, which the main text states as facts.
+LMLExplore's e-values library already proves much of it, in a more general form: e-merging
+functions are defined through the joint laws of the e-values and need not be increasing.
 
 - Website: https://RemyDegenne.github.io/Vovk2021EValues/, with the blueprint, the referee site and the
   literature links (which declarations formalize which results of the paper). CI builds it on each

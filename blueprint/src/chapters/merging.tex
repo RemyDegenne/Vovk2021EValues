@@ -1,0 +1,96 @@
+\chapter{Merging e-values}
+\label{chap:merging}
+
+This chapter follows Section~3 of \cite{VW21}, with the two results of its appendices that
+Section~3 states as facts: Propositions~C.1 and~E.5.
+
+\begin{definition}[E-merging function]
+  \label{def:emerging}
+  \lean{ProbabilityTheory.IsEMerging, ProbabilityTheory.IsAdmissibleEMerging,
+    ProbabilityTheory.isEMerging_iff_forall_isEVar}
+  \leanok
+  An \emph{e-merging function} of $K$ e-values is a function $F : \ENN^K \to \ENN$ such that, for
+  every probability space and all e-variables $E_1, \dots, E_K$ on it, $F(E_1, \dots, E_K)$ is an
+  e-variable. It \emph{dominates} $G$ if $F \ge G$ on $[0, \infty)^K$, strictly if moreover
+  $F \ne G$ there, and it is \emph{admissible} if no e-merging function strictly dominates it.
+
+  The paper asks e-merging functions to be increasing Borel functions. LMLExplore defines them
+  through laws, with no monotonicity: $F$ is measurable and $\int F \, d\mu \le 1$ for every
+  probability measure $\mu$ on $\ENN^K$ whose coordinates have expectation at most $1$; this is
+  equivalent to the definition with random variables
+  (\texttt{isEMerging\_iff\_forall\_isEVar}). Statements about every e-merging function are then
+  more general than the paper's. Admissibility is maximality among all of them at finite arguments;
+  for an increasing function it is the paper's notion, since every e-merging function is dominated
+  by an increasing one (Proposition~\ref{prop:E.5}).
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition C.1]{VW21}}]
+  \label{prop:C.1}
+  \lean{Vovk2021EValues.proposition_C_1, Vovk2021EValues.proposition_C_1_ie}
+  \leanok
+  \uses{def:emerging, def:iemerging}
+  For an e-merging function $F$, the function $F'$ equal to $F$ on $[0, \infty)^K$ and to $\infty$
+  elsewhere is an e-merging function, and $F'$ dominates $F$. Neither takes the value $\infty$ on
+  $[0, \infty)^K$. The same holds for ie-merging functions (Definition~\ref{def:iemerging}).
+\end{proposition}
+
+\begin{proof}
+  E-variables are almost surely finite, so $F(E_1, \dots, E_K) = F'(E_1, \dots, E_K)$ almost surely
+  (LMLExplore's \texttt{IsEMerging.of\_le} and \texttt{IsIEMerging.of\_le}). If $F(e) = \infty$ at a
+  finite $e$, independent e-variables $E_k \in \{0, e_k\}$ with $Q(E_k = e_k) > 0$ give
+  $\E[F(E)] = \infty$ (LMLExplore's \texttt{IsEMerging.lt\_top}, and
+  \texttt{IsIEMerging.le\_prod\_max\_one} for ie-merging functions).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition E.5]{VW21}}]
+  \label{prop:E.5}
+  \lean{Vovk2021EValues.proposition_E_5}
+  \leanok
+  \uses{def:emerging}
+  Every e-merging function is dominated by an admissible e-merging function, which can be taken
+  increasing.
+\end{proposition}
+
+\begin{proof}
+  LMLExplore's \texttt{IsEMerging.exists\_isAdmissibleEMerging\_le} gives an admissible $G$ that
+  dominates $F$, and the admissible e-merging functions are the weighted means
+  $w_0 + \sum_k w_k e_k$ with $w \ge 0$ and $\sum_k w_k = 1$ at finite arguments
+  (\texttt{isAdmissibleEMerging\_iff}, from \cite[Theorem 1]{Wan25}). The weighted mean of $G$,
+  taken at every argument, is increasing, equal to $G$ at finite arguments, hence admissible.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3.1]{VW21}}]
+  \label{prop:3.1}
+  \lean{Vovk2021EValues.proposition_3_1}
+  \leanok
+  \uses{def:emerging}
+  The arithmetic mean $\MK(e) = (e_1 + \dots + e_K)/K$ essentially dominates every symmetric
+  e-merging function $F$: for every $e \in [0, \infty)^K$, $F(e) > 1$ implies $F(e) \le \MK(e)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{IsEMerging.le\_sum\_div\_card\_of\_symmetric}. The paper's proof: if
+  $F(e) > a = \max(\MK(e), 1)$, the law putting mass $1 / (a \, K!)$ on each permutation of $e$ and
+  the rest on $0$ has coordinates of expectation at most $1$, and $F$ has expectation at least
+  $F(e)/a > 1$ under it.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3.2]{VW21}}]
+  \label{thm:3.2}
+  \lean{Vovk2021EValues.theorem_3_2_exists_le,
+    Vovk2021EValues.theorem_3_2_admissible_iff}
+  \leanok
+  \uses{def:emerging, prop:3.1, prop:E.5}
+  A symmetric e-merging function $F$ is dominated by $\lambda + (1 - \lambda) \MK$ for some
+  $\lambda \in [0, 1]$. It is admissible if and only if $F = \lambda + (1 - \lambda) \MK$ on
+  $[0, \infty)^K$, with $\lambda = F(0) \in [0, 1]$.
+\end{theorem}
+
+\begin{proof}
+  The domination is LMLExplore's \texttt{IsEMerging.exists\_le\_add\_mul\_sum\_div\_card}, and the
+  characterization \texttt{isAdmissibleEMerging\_iff\_of\_symmetric}, in which evaluating at $0$
+  gives $\lambda = F(0)$. LMLExplore proves them from the domination of every e-merging function by
+  a weighted mean \cite[Theorem 1]{Wan25}; the paper's proof, through Appendix~E of \cite{VW21}, is
+  not formalized.
+\end{proof}

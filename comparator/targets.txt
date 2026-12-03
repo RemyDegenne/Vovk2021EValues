@@ -1,0 +1,17 @@
+proposition_2_1_iff
+proposition_2_1_admissible_iff
+proposition_2_2_isEToPCalibrator
+proposition_2_2_le
+proposition_2_2_minimal_iff
+proposition_3_1
+theorem_3_2_exists_le
+theorem_3_2_admissible_iff
+proposition_4_1
+proposition_4_1_ie
+proposition_4_2
+theorem_5_1_algorithm1
+theorem_5_1_algorithm2
+proposition_6_1
+proposition_C_1
+proposition_C_1_ie
+proposition_E_5

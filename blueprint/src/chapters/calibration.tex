@@ -1,0 +1,108 @@
+\chapter{E-values, p-values and calibration}
+\label{chap:calibration}
+
+This chapter follows Section~2 of \cite{VW21}. E-values and p-values take values in $\ENN$. For a set
+$S$ of measures on a measurable space, an \emph{e-variable} for $S$ is a measurable
+$E : \Omega \to \ENN$ with $\E_Q[E] \le 1$ for every $Q \in S$ (Statlib's \texttt{IsEVar}); a
+\emph{p-variable} is a measurable $P : \Omega \to \ENN$ with $Q(P \le \alpha) \le \alpha$ for every
+$\alpha \in \ENN$ and $Q \in S$ (LMLExplore's \texttt{IsPVar}). The paper works with one probability
+space $(\Omega, \mathcal A, Q)$ at a time, the case $S = \{Q\}$, and with p-variables valued in
+$[0, 1]$, for which the condition at levels $\alpha \in (0, 1)$ is equivalent.
+
+\section{Calibrators}
+
+\begin{definition}[Calibrator]
+  \label{def:calibrator}
+  \lean{ProbabilityTheory.IsPToECalibrator}
+  \leanok
+  A decreasing function $f : [0, 1] \to \ENN$ is a \emph{calibrator} (p-to-e calibrator) if, for
+  every probability space $(\Omega, \mathcal A, Q)$ and every p-variable $P$ with values in
+  $[0, 1]$, $f(P)$ is an e-variable. A calibrator $f$ \emph{dominates} a calibrator $g$ if
+  $f \ge g$, strictly if moreover $f \ne g$, and $f$ is \emph{admissible} if no calibrator strictly
+  dominates it.
+
+  LMLExplore defines a calibrator as an antitone $f : \ENN \to \ENN$, zero on $(1, \infty]$, with
+  $\int_0^1 f \le 1$: the characterization of Proposition~\ref{prop:2.1}, which shows that the two
+  definitions agree. Admissibility is maximality among them
+  (\texttt{ProbabilityTheory.IsAdmissiblePToECalibrator}).
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 2.1]{VW21}}]
+  \label{prop:2.1}
+  \lean{Vovk2021EValues.proposition_2_1_iff,
+    Vovk2021EValues.proposition_2_1_admissible_iff}
+  \leanok
+  \uses{def:calibrator}
+  A decreasing function $f : [0, 1] \to \ENN$ is a calibrator if and only if
+  $\int_0^1 f \le 1$. It is admissible if and only if $f$ is upper semicontinuous, $f(0) = \infty$
+  and $\int_0^1 f = 1$.
+\end{proposition}
+
+\begin{proof}
+  If $\int_0^1 f \le 1$ and $P$ is a p-variable, then $Q(P < x) \le x$ for every $x$, so $P$ is
+  stochastically larger than a uniform variable $U$ on $[0, 1]$; as $f$ is decreasing,
+  $\E[f(P)] \le \E[f(U)] = \int_0^1 f \le 1$
+  (LMLExplore's \texttt{ProbabilityTheory.IsPToECalibrator.isEVar\_comp}, applied to the extension of
+  $f$ by $0$ on $(1, \infty]$, which agrees with $f$ on the values of $P$). Conversely, the identity
+  of $[0, 1]$ under the uniform measure is a p-variable with values in $[0, 1]$, and
+  $\E[f(U)] = \int_0^1 f$ (\texttt{ProbabilityTheory.isPToECalibrator\_iff\_isEVar}). The
+  characterization of admissibility is LMLExplore's
+  \texttt{ProbabilityTheory.isAdmissiblePToECalibrator\_iff}.
+\end{proof}
+
+\begin{example}[{\cite[(1)--(2)]{VW21}}]
+  \label{ex:calibrators}
+  \lean{ProbabilityTheory.isPToECalibrator_powCalibrator,
+    ProbabilityTheory.isAdmissiblePToECalibrator_powCalibrator,
+    ProbabilityTheory.isPToECalibrator_powMixCalibrator, ProbabilityTheory.powMixCalibrator_ofReal}
+  \leanok
+  \uses{prop:2.1}
+  For $\kappa \in (0, 1)$, $f_\kappa(p) = \kappa p^{\kappa - 1}$ is an admissible calibrator, and so
+  is the mixture $F(p) = \int_0^1 \kappa p^{\kappa - 1} \, d\kappa
+  = \frac{1 - p + p \ln p}{p (\ln p)^2}$.
+\end{example}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{powCalibrator} and \texttt{powMixCalibrator}.
+\end{proof}
+
+\begin{remark}[{\cite[Remark 2.3]{VW21}}]
+  \label{rem:2.3}
+  \uses{prop:2.1}
+  Every calibrator satisfies $f(p) \le 1/p$ (LMLExplore's
+  \texttt{ProbabilityTheory.IsPToECalibrator.le\_inv}). For $p \in (0, 1]$, $f(p) = 1/p$ holds only
+  for $f = \indic_{[0, p]} / p$ on $(0, 1]$: $\int_0^1 f \ge \int_0^p f \ge p f(p) = 1$ forces
+  $f = 1/p$ on $(0, p]$ and $f = 0$ on $(p, 1]$.
+\end{remark}
+
+\section{E-to-p calibrators}
+
+\begin{definition}[E-to-p calibrator]
+  \label{def:etop}
+  \lean{Vovk2021EValues.IsEToPCalibrator}
+  \leanok
+  A decreasing function $g : \ENN \to [0, 1]$ is an \emph{e-to-p calibrator} if, for every
+  probability space $(\Omega, \mathcal A, Q)$ and every e-variable $E$, $g(E)$ is a p-variable. For
+  p-values smaller is better: $g$ dominates $h$ if $g \le h$, and an admissible e-to-p calibrator is
+  a minimal one.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 2.2]{VW21}}]
+  \label{prop:2.2}
+  \lean{Vovk2021EValues.proposition_2_2_isEToPCalibrator,
+    Vovk2021EValues.proposition_2_2_le, Vovk2021EValues.proposition_2_2_minimal_iff}
+  \leanok
+  \uses{def:etop, lem:etop-le}
+  The function $t \mapsto \min(1, 1/t)$ is an e-to-p calibrator. It dominates every other e-to-p
+  calibrator: $\min(1, 1/t) \le g(t)$ for every e-to-p calibrator $g$ and every $t$. In particular,
+  it is the only admissible e-to-p calibrator.
+\end{proposition}
+
+\begin{proof}
+  The first statement is Markov's inequality: $Q(\min(1, 1/E) \le \epsilon) = Q(E \ge 1/\epsilon)
+  \le \epsilon$ for $\epsilon \in (0, 1)$ (LMLExplore's \texttt{IsEVar.isPVar\_inv} and
+  \texttt{IsPVar.min\_one}). The domination is Lemma~\ref{lem:etop-le}, applied on the unit interval
+  with the uniform measure, a probability space of the definition. The last statement follows from
+  the first two.
+\end{proof}

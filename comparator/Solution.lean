@@ -3,9 +3,16 @@ Copyright (c) 2026 Remy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Remy Degenne
 -/
--- One import per file proving a headline result of formalization.yaml, for instance
--- `import Vovk2021EValues.VW2021.Theorem1`. Until then, the library's root.
-import Vovk2021EValues
+import Vovk2021EValues.VW2021.Proposition2_1
+import Vovk2021EValues.VW2021.Proposition2_2
+import Vovk2021EValues.VW2021.Proposition3_1
+import Vovk2021EValues.VW2021.Theorem3_2
+import Vovk2021EValues.VW2021.Proposition4_1
+import Vovk2021EValues.VW2021.Proposition4_2
+import Vovk2021EValues.VW2021.Theorem5_1
+import Vovk2021EValues.VW2021.Proposition6_1
+import Vovk2021EValues.VW2021.PropositionC_1
+import Vovk2021EValues.VW2021.PropositionE_5
 
 /-! # Comparator solution module
 

@@ -2,4 +2,71 @@
 \label{chap:prerequisites}
 
 The library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
-provide, at the generality of the literature.
+provide, at the generality of the literature. Its Lean code goes to
+\texttt{Vovk2021EValues/ForLMLExplore/}, in LMLExplore's layout and namespaces.
+
+\section{E-to-p calibration}
+
+\begin{lemma}[{\cite[Proposition 2.4]{RW}; \cite[Proposition 2.2]{VW21}}]
+  \label{lem:etop-le}
+  Let $g : \ENN \to \ENN$ be antitone and such that $g(E)$ is a p-variable for every e-variable
+  $E$ on the unit interval with the uniform measure. Then $\min(1, 1/t) \le g(t)$ for every $t$.
+\end{lemma}
+
+\begin{proof}
+  For $t > 1$, the e-variable $E = t \indic_{[0, 1/t]}$ takes the value $t$ with probability $1/t$,
+  so $1/t \le Q(g(E) \le g(t)) \le g(t)$. For $t \le 1$, the constant e-variable $1$ gives
+  $1 = Q(g(1) \le g(1)) \le g(1) \le g(t)$, as $g$ is antitone. For $t = \infty$ there is nothing
+  to prove.
+\end{proof}
+
+\section{Exact merging functions}
+
+\begin{lemma}[{\cite[Proposition 4.1]{VW21}}]
+  \label{lem:exact-merging}
+  \uses{def:emerging}
+  Let $F : \ENN^K \to \ENN$ be measurable and nondecreasing at finite arguments, with
+  $\int F \, d\mu = 1$ for every probability measure $\mu$ whose coordinates have expectation $1$.
+  Then $F$ is an admissible e-merging function.
+\end{lemma}
+
+\begin{proof}
+  For $\mu$ with coordinates of expectation $m_k \le 1$, the coordinates are almost surely finite,
+  and shifting coordinate $k$ by $1 - m_k$ gives a law with means $1$ under which the integral of
+  $F$ is at least $\int F \, d\mu$, by monotonicity: $F$ is an e-merging function. If an e-merging
+  function $G \ge F$ has $G(e) > F(e)$ at a finite $e$, then for small $p > 0$ the law
+  $p \delta_e + (1 - p) \delta_c$, with $c_k = (1 - p e_k)/(1 - p) \ge 0$, has means $1$, and the
+  integral of $G$ under it is larger than that of $F$, which is $1$; so $F$ is admissible, the
+  quasi-sure filter of the merging null being the principal filter of the finite points
+  (LMLExplore's \texttt{isAdmissibleEMerging\_iff\_isAdmissible}).
+\end{proof}
+
+\begin{lemma}[{\cite[Proposition 4.1]{VW21}}]
+  \label{lem:exact-iemerging}
+  \uses{def:iemerging}
+  Let $F : \ENN^K \to \ENN$ be measurable and nondecreasing at finite arguments, with
+  $\int F \, d(\mu_1 \otimes \dots \otimes \mu_K) = 1$ for all probability measures $\mu_k$ on
+  $\ENN$ with expectation $1$. Then $F$ is a precise, hence admissible, ie-merging function.
+\end{lemma}
+
+\begin{proof}
+  As in Lemma~\ref{lem:exact-merging}, shifting each factor to mean $1$ gives the ie-merging
+  property. Admissibility is LMLExplore's \texttt{IsPreciseIEMerging.isAdmissibleIEMerging}.
+\end{proof}
+
+\section{Products of sequential e-variables}
+
+\begin{lemma}[{\cite[Theorem 5.1]{VW21}}]
+  \label{lem:seq-prod}
+  \uses{def:fwv}
+  Let $E_1, \dots, E_K$ be measurable and such that, under every probability measure $P$, every
+  $E_k$ with $k \in I_P$ is a conditional e-variable given the $E_j$, $j \in I_P$, $j < k$. Then
+  $E^*_k = E_k \prod_j \min(E_j, 1)$ are family-wise valid. Independent e-variables are
+  sequential, so that this generalizes LMLExplore's
+  \texttt{ProbabilityTheory.isFamilyWiseValid\_prod\_min\_mul}.
+\end{lemma}
+
+\begin{proof}
+  For $k \in I_P$, $E^*_k \le \prod_{j \in I_P} E_j$, and by the tower property, from the largest
+  index of $I_P$ down, $\E_P[\prod_{j \in I_P} E_j] \le 1$.
+\end{proof}

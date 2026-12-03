@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_proposition_6_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Vovk2021EValues.proposition_6_1",
+        "Vovk2021EValues.pMergingNull._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

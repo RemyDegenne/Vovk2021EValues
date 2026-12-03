@@ -1,12 +1,50 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: E-values: calibration, combination and applications
 
-Paper: RemyDegenne/Vovk2021EValues · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942eb2f42a39 · Refreshed 2026-12-03
 
 ## Items
 
 | Id | Item | Tag | Link | Status | Files |
 |---|---|---|---|---|---|
+| R1 | P-to-e calibrators, their characterization and the admissible ones | exists | `ProbabilityTheory.IsPToECalibrator` | – | |
+| R2 | E-merging functions, their domination by weighted means and the symmetric minimal complete class | exists | `ProbabilityTheory.IsEMerging` | – | |
+| R3 | ie-merging functions, the weak domination by the product and the admissible U-statistics | exists | `ProbabilityTheory.IsIEMerging` | – | |
+| R4 | Family-wise validity and the adjusted e-values of arithmetic means | exists | `ProbabilityTheory.IsFamilyWiseValid` | – | |
+| R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | todo | `ForLMLExplore/EValues/Calibrator.lean` |
+| R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | todo | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
+| R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | todo | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean` |
+| R8 | E-to-p calibrators defined by validity on every probability space | paper | | todo | `VW2021/EToP.lean` |
+| R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | todo | `VW2021/PMerging.lean` |
+| R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | todo | `VW2021/Algorithms.lean` |
 
 ## Notes
+
+- R1: `Calibrator.lean` of LMLExplore: `isPToECalibrator_iff_isEVar`, `IsPToECalibrator.isEVar_comp`,
+  `isAdmissiblePToECalibrator_iff`, and the power calibrators and their mixture.
+- R2: `Merging.lean` of LMLExplore: `IsEMerging.le_sum_div_card_of_symmetric` (Proposition 3.1),
+  `IsEMerging.exists_le_add_mul_sum_div_card` and `isAdmissibleEMerging_iff_of_symmetric`
+  (Theorem 3.2), `IsEMerging.exists_isAdmissibleEMerging_le` (Proposition E.5),
+  `IsEMerging.lt_top` and `IsEMerging.of_le` (Proposition C.1).
+- R3: `Merging/Independent.lean` and `Merging/Independent/TwoPoint.lean` of LMLExplore:
+  `IsIEMerging.le_prod` (Proposition 4.2), `IsPreciseIEMerging.isAdmissibleIEMerging` (half of
+  Proposition 4.1), `isAdmissibleIEMerging_sum_mul_uStatistic`.
+- R4: `MultipleTesting/ClosedTesting.lean` of LMLExplore: `isFamilyWiseValid_iff_exists_le`,
+  `isFamilyWiseValid_adjustedEValue`, `adjustedEValue_meanECollection`.
+- R5: EValues 0.2, its e-to-p bullet, states the domination for an antitone `g` with `g ∘ E` a
+  p-variable for every e-variable `E` on the unit interval, with no definition of e-to-p
+  calibrators; the port goes to LMLExplore's `EValues/Calibrator.lean`, without R8's definition.
+- R6: EValues 7.2 cites [VW21, Propositions 4.1–4.2]; LMLExplore has the step from precise to
+  admissible for ie-merging functions. The port adds the step from monotonicity at finite
+  arguments and expectation one under the laws with means one to the merging property, for
+  e-merging and ie-merging functions, and the admissibility of such e-merging functions
+  (admissibility is read at finite arguments, `isAdmissibleEMerging_iff_isAdmissible`).
+- R7: generalize the hypothesis of `isFamilyWiseValid_prod_min_mul` from independence of the
+  e-variables of the true nulls to their being sequential in the order of the indices (each a
+  conditional e-variable, `IsCondEVar`, given those before it), with `ι` a linear order, and
+  derive the independent case. No new name is needed; the existing theorem keeps its name with
+  the weaker hypothesis, or becomes a corollary of the sequential one. EValues 8.3 cites the
+  family-wise valid adjustments of [VW21, Theorem 5.1].
+- R9: the LMLRoadmaps EValues roadmap places the merging of dependent p-values [RW, Chapter 12]
+  outside its scope, so this stays in the paper.
 
 ## Proposed targets

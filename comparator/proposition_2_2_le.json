@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_proposition_2_2_le",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Vovk2021EValues.proposition_2_2_le"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

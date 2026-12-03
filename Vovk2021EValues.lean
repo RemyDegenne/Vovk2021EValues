@@ -1,3 +1,15 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
-public import Vovk2021EValues.VW2021.Basic
+public import Vovk2021EValues.VW2021.Algorithms
+public import Vovk2021EValues.VW2021.EToP
+public import Vovk2021EValues.VW2021.PMerging
+public import Vovk2021EValues.VW2021.Proposition2_1
+public import Vovk2021EValues.VW2021.Proposition2_2
+public import Vovk2021EValues.VW2021.Proposition3_1
+public import Vovk2021EValues.VW2021.Proposition4_1
+public import Vovk2021EValues.VW2021.Proposition4_2
+public import Vovk2021EValues.VW2021.Proposition6_1
+public import Vovk2021EValues.VW2021.PropositionC_1
+public import Vovk2021EValues.VW2021.PropositionE_5
+public import Vovk2021EValues.VW2021.Theorem3_2
+public import Vovk2021EValues.VW2021.Theorem5_1

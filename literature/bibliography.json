@@ -1,14 +1,53 @@
 {
   "VW21": {
-    "uri": "",
+    "uri": "https://arxiv.org/abs/1912.06116",
     "citation": {
       "id": "VW21",
-      "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
-      "issued": {"date-parts": [[2026]]}
+      "type": "article-journal",
+      "title": "E-values: Calibration, combination and applications",
+      "author": [
+        {"family": "Vovk", "given": "Vladimir"},
+        {"family": "Wang", "given": "Ruodu"}
+      ],
+      "container-title": "The Annals of Statistics",
+      "volume": "49",
+      "issue": "3",
+      "page": "1736-1754",
+      "DOI": "10.1214/20-AOS2020",
+      "issued": {"date-parts": [[2021]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "1912.06116", "doi": "10.1214/20-AOS2020"},
+    "version": "v4"
+  },
+  "Wan25": {
+    "uri": "https://arxiv.org/abs/2409.19888",
+    "citation": {
+      "id": "Wan25",
+      "type": "article-journal",
+      "title": "The only admissible way of merging arbitrary e-values",
+      "author": [{"family": "Wang", "given": "Ruodu"}],
+      "container-title": "Biometrika",
+      "issued": {"date-parts": [[2025]]}
+    },
+    "identifiers": {"arxiv": "2409.19888"},
+    "version": "v2"
+  },
+  "RW": {
+    "uri": "https://arxiv.org/abs/2410.23614",
+    "citation": {
+      "id": "RW",
+      "type": "book",
+      "title": "Hypothesis Testing with E-values",
+      "author": [
+        {"family": "Ramdas", "given": "Aaditya"},
+        {"family": "Wang", "given": "Ruodu"}
+      ],
+      "collection-title": "Foundations and Trends in Statistics",
+      "volume": "1",
+      "issue": "1-2",
+      "issued": {"date-parts": [[2025]]}
+    },
+    "identifiers": {"arxiv": "2410.23614"},
+    "version": "v6"
   }
 }

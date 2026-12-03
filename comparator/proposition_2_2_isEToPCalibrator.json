@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_proposition_2_2_isEToPCalibrator",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Vovk2021EValues.proposition_2_2_isEToPCalibrator"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

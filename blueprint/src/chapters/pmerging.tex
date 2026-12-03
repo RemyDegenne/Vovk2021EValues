@@ -1,0 +1,67 @@
+\chapter{Merging p-values}
+\label{chap:pmerging}
+
+This chapter follows Section~6 of \cite{VW21}.
+
+\begin{definition}[P-merging function]
+  \label{def:pmerging}
+  \lean{Vovk2021EValues.pMergingNull, Vovk2021EValues.IsPMerging,
+    Vovk2021EValues.IsAdmissiblePMerging}
+  \leanok
+  A \emph{p-merging function} of $K$ p-values is a function $F : [0, 1]^K \to [0, 1]$ such that
+  $F(P_1, \dots, P_K)$ is a p-variable whenever $P_1, \dots, P_K$ are p-variables. It dominates $G$
+  if $F \le G$, strictly if moreover $F \ne G$, and it is admissible if no p-merging function
+  strictly dominates it.
+
+  The paper asks p-merging functions to be increasing Borel functions. Here they are defined
+  through laws: $F$ is measurable and is a p-variable for every probability measure on $[0, 1]^K$
+  with super-uniform marginals, the joint laws of p-variables. Monotonicity is not required, so
+  that admissibility among all of them is stronger than the paper's.
+\end{definition}
+
+\begin{definition}[Bonferroni]
+  \label{def:bonferroni}
+  \lean{Vovk2021EValues.bonferroni}
+  \leanok
+  The Bonferroni function \cite[(17)]{VW21} is $p \mapsto \min(K \min_k p_k, 1)$.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 6.1]{VW21}}]
+  \label{prop:6.1}
+  \lean{Vovk2021EValues.proposition_6_1}
+  \leanok
+  \uses{def:pmerging, def:bonferroni}
+  The Bonferroni function is an admissible p-merging function.
+\end{proposition}
+
+\begin{proof}
+  It is a p-merging function by the union bound:
+  $Q(K \min_k P_k \le \alpha) \le \sum_k Q(P_k \le \alpha / K) \le \alpha$. Let $G \le B$ be a
+  p-merging function, $B$ the Bonferroni function, and suppose $G(v) < B(v)$ at some
+  $v \in [0, 1]^K$; let $p = \min_k v_k$.
+
+  If $B(v) < 1$, then $Kp < 1$ and there is $\epsilon \in (0, p)$ with $G(v) < K(p - \epsilon)$.
+  Let $u^k$ be the point with coordinate $k$ equal to $p - \epsilon$ and the others equal to $1$,
+  and $\mu$ the law with mass $p - \epsilon$ at each $u^k$, mass $\epsilon$ at $v$ and the rest at
+  $(1, \dots, 1)$. Its marginals are super-uniform, as $v_k \ge p$. As $G(u^k) \le B(u^k) =
+  K(p - \epsilon)$, $\mu(G \le K(p - \epsilon)) \ge K(p - \epsilon) + \epsilon$, so $G$ is not a
+  p-merging function. The paper uses the point $(p, \dots, p)$ in place of $v$ and the
+  monotonicity of $G$.
+
+  If $B(v) = 1$, then $p \ge 1/K$ and $\alpha = G(v) < 1$. Let $u^k$ have coordinate $k$ equal to
+  $\alpha / K$ and the others equal to $1$, and $\mu$ put mass $\alpha / K$ at each $u^k$, a mass
+  $\epsilon \le (1 - \alpha) / K$ at $v$ and the rest at $(1, \dots, 1)$. Its marginals are
+  super-uniform, and $\mu(G \le \alpha) \ge \alpha + \epsilon$. The paper derives this case from
+  the first one by monotonicity.
+\end{proof}
+
+\begin{example}[{\cite[§6]{VW21}}]
+  \label{ex:ruger}
+  \uses{def:emerging, prop:3.1, thm:3.2}
+  Let $e_{[k]}$ be the $k$-th largest e-value. The function $e \mapsto (k/K) e_{[k]}$ is an
+  e-merging function, dominated by $\MK$; it is precise ($cF$ is not e-merging for $c > 1$) and,
+  for $K \ge 2$, not admissible. So is $\max_k (k/K) e_{[k]}$, the counterpart of Simes's function
+  \cite[(20)]{VW21}. For $r \in [-\infty, \infty]$, $(K^{1/r - 1} \wedge 1) M_{r, K}$, with
+  $M_{r, K}$ the power mean of order $r$ \cite[(16)]{VW21}, is a precise e-merging function,
+  admissible if and only if $r = 1$ \cite[(19)]{VW21}.
+\end{example}

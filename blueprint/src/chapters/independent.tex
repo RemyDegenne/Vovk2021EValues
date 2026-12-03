@@ -1,0 +1,83 @@
+\chapter{Merging independent e-values}
+\label{chap:independent}
+
+This chapter follows Section~4 of \cite{VW21}.
+
+\begin{definition}[ie-merging function]
+  \label{def:iemerging}
+  \lean{ProbabilityTheory.IsIEMerging, ProbabilityTheory.IsAdmissibleIEMerging,
+    ProbabilityTheory.isIEMerging_iff_forall_isEVar}
+  \leanok
+  An \emph{ie-merging function} of $K$ e-values is a function $F$ such that $F(E_1, \dots, E_K)$ is
+  an e-variable for all independent e-variables $E_1, \dots, E_K$ on every probability space.
+  Domination and admissibility are defined as for e-merging functions. As there, LMLExplore defines
+  them through laws, the products of laws on $\ENN$ with expectation at most $1$, with no
+  monotonicity.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 4.1]{VW21}}]
+  \label{prop:4.1}
+  \lean{Vovk2021EValues.proposition_4_1, Vovk2021EValues.proposition_4_1_ie}
+  \leanok
+  \uses{def:emerging, def:iemerging, lem:exact-merging, lem:exact-iemerging}
+  Let $F : [0, \infty)^K \to [0, \infty)$ be increasing and Borel. If $\E[F(E)] = 1$ for every
+  vector $E$ of e-variables (resp.\ of independent e-variables) with $\E[E] = \mathbf 1$, then $F$
+  is an admissible e-merging function (resp.\ an admissible ie-merging function).
+\end{proposition}
+
+\begin{proof}
+  Lemmas~\ref{lem:exact-merging} and~\ref{lem:exact-iemerging}, for the joint laws of the
+  e-variables.
+\end{proof}
+
+\begin{example}[{\cite[(7)--(8)]{VW21}}]
+  \label{ex:ustat}
+  \lean{ProbabilityTheory.isAdmissibleIEMerging_prod,
+    ProbabilityTheory.isAdmissibleIEMerging_uStatistic,
+    ProbabilityTheory.isAdmissibleIEMerging_sum_mul_uStatistic}
+  \leanok
+  \uses{prop:4.1}
+  The product $e_1 \cdots e_K$, the U-statistics
+  $U_n(e) = \binom{K}{n}^{-1} \sum_{|I| = n} \prod_{k \in I} e_k$ and their convex mixtures are
+  admissible ie-merging functions.
+\end{example}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{isAdmissibleIEMerging\_uStatistic} and its corollaries.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 4.2]{VW21}}]
+  \label{prop:4.2}
+  \lean{Vovk2021EValues.proposition_4_2}
+  \leanok
+  \uses{def:iemerging}
+  The product weakly dominates every ie-merging function $F$: $F(e) \le e_1 \cdots e_K$ for every
+  $e \in [1, \infty)^K$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{IsIEMerging.le\_prod}, which holds on $[1, \infty]^K$. The paper's proof: if
+  $F(e) > e_1 \cdots e_K$, independent $E_k \in \{0, e_k\}$ with $Q(E_k = e_k) = 1/e_k$ are
+  e-variables, and $\E[F(E)] \ge F(e) \prod_k 1/e_k > 1$.
+\end{proof}
+
+\begin{remark}[{\cite[Remark 4.3]{VW21}}]
+  \label{rem:4.3}
+  \uses{prop:4.1, ex:ustat}
+  The function $f(e_1, e_2) = \frac12 \left(\frac{e_1}{1 + e_1} + \frac{e_2}{1 + e_2}\right)
+  (1 + e_1 e_2)$ is an admissible ie-merging function, by Proposition~\ref{prop:4.1}: for
+  independent $E_1, E_2$ with means $1$,
+  $\E\left[\frac{E_1}{1 + E_1}(1 + E_1 E_2)\right] = \E\left[\frac{E_1 + E_1^2}{1 + E_1}\right] = 1$,
+  and symmetrically. It is not a convex mixture of the U-statistics.
+\end{remark}
+
+\begin{remark}[{\cite[§4]{VW21}}]
+  \label{rem:se}
+  \uses{def:iemerging, prop:4.2}
+  E-variables are sequential when $\E[E_k \mid E_1, \dots, E_{k-1}] \le 1$ for every $k$. The
+  convex mixtures of the U-statistics are se-merging functions, merging sequential e-values, and
+  they are admissible among them. Independent e-variables are sequential, so every se-merging
+  function is an ie-merging function, and the product weakly dominates every se-merging function.
+\end{remark}
