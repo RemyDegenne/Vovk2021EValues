@@ -12,7 +12,7 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
 | R4 | Family-wise validity and the adjusted e-values of arithmetic means | exists | `ProbabilityTheory.IsFamilyWiseValid` | – | |
 | R5 | Every e-to-p calibrator is at least `t ↦ min 1 t⁻¹` | target | EValues 0.2 | PR #761 | `ForLMLExplore/EValues/Calibrator.lean` |
 | R6 | Increasing merging functions with expectation one under all laws with means one are admissible e-merging and ie-merging functions | target | EValues 7.2 | proved | `ForLMLExplore/EValues/Merging.lean`, `ForLMLExplore/EValues/Merging/Independent.lean` |
-| R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | proved | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean`, `ForLMLExplore/Probability/Martingale/CondEVariable.lean` |
+| R7 | Family-wise validity of the products of Algorithm 2 for sequential e-variables | refactor | `ProbabilityTheory.isFamilyWiseValid_prod_min_mul` | PR #762 | `ForLMLExplore/EValues/MultipleTesting/ClosedTesting.lean`, `ForLMLExplore/Probability/Martingale/CondEVariable.lean` |
 | R8 | E-to-p calibrators defined by validity on every probability space | paper | | proved | `VW2021/EToP.lean` |
 | R9 | P-merging functions through laws, their admissibility, and Bonferroni's function | paper | | proved | `VW2021/PMerging.lean` |
 | R10 | Algorithms 1 and 2 of Section 5, and Algorithm 1 as the adjusted e-value of the means | paper | | proved | `VW2021/Algorithms.lean` |
@@ -69,7 +69,10 @@ Paper: RemyDegenne/Vovk2021EValues · LMLExplore eed76f75487f · LMLRoadmaps 942
   `isCondEVar_of_iIndepFun_trueNulls`, so that `isFamilyWiseValid_prod_min_mul` is a corollary
   (see the module docstring of the `ClosedTesting.lean` file). LMLExplore's theorem has no order on
   `ι`: the port can keep its statement and take the order of `Fintype.equivFin ι`
-  (`LinearOrder.lift'`) in its proof.
+  (`LinearOrder.lift'`) in its proof. PR #762 does so, also derives the adjusted products for
+  sequential e-variables (`isFamilyWiseValid_adjustedEValue_prod_of_isCondEVar`), states
+  `IsEVar.isCondEVar_of_indep` for a set of measures (independence under each member), and derives
+  LMLExplore's `Fin K` products from the finite-set ones.
 - R9: the LMLRoadmaps EValues roadmap places the merging of dependent p-values [RW, Chapter 12]
   outside its scope, so this stays in the paper. This includes Bonferroni's inequality for `K`
   p-variables, `isPVar_card_mul_iInf`, which extends LMLExplore's `IsPVar.two_mul_min` from two
